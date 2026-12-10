@@ -1772,6 +1772,15 @@
               <span id="srow-status-groq" class="s-status">Not set</span>
               <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
             </button>
+            <button type="button" class="s-row" onclick="showSettingsPage('key-anymodel')">
+              <span class="s-icon" style="background:#7c5cd6"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.5 4.75L12 12.5 3.5 7.75 12 3zm-7.4 8.1L12 15.25l7.4-4.15M4.6 15.4L12 19.5l7.4-4.1" /></svg></span>
+              <span class="flex-1 min-w-0 text-left">
+                <span class="block text-[15px] text-slate-100">AnyModel</span>
+                <span class="block text-xs text-slate-500">5M free tokens via Telegram · anymodel.org</span>
+              </span>
+              <span id="srow-status-anymodel" class="s-status">Not set</span>
+              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
             <button type="button" class="s-row" onclick="showSettingsPage('key-magichour')">
               <span class="s-icon" style="background:#b3568a"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" /></svg></span>
               <span class="flex-1 min-w-0 text-left">
@@ -2060,6 +2069,32 @@
           <p class="s-note">Groq's free tier runs Llama 3.3 70B, GPT-OSS, Qwen3, Kimi K2 and Llama 4 Scout at <code class="font-mono">api.groq.com</code> — very fast, rate-limited. Get a free key at <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">console.groq.com</a> — <strong class="text-slate-400">no card needed</strong>. Stored locally in your browser only — never hardcoded, never shared.</p>
         </div>
 
+        <!-- ============ SUB-PAGE: AnyModel key ============ -->
+        <div class="settings-page hidden" id="spage-key-anymodel" data-title="AnyModel">
+          <h2 class="spage-title">AnyModel API Key</h2>
+          <p class="spage-sub">5M free tokens via Telegram · anymodel.org</p>
+          <div id="missing-anymodel-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
+            Please paste your <strong>AnyModel API Key</strong> below to chat via AnyModel. Create a free account at <a href="https://anymodel.org" target="_blank" rel="noopener noreferrer" class="underline font-medium">anymodel.org</a> and link Telegram to get <strong>5,000,000 free tokens</strong>. It is saved only in your browser's <code class="font-mono">localStorage</code>.
+          </div>
+          <div class="s-card p-4">
+            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-anymodel-key">API Key</label>
+            <div class="relative flex items-center">
+              <input id="setting-anymodel-key" type="password" placeholder="sk-..." autocomplete="off" class="s-field font-mono pr-24" />
+              <button type="button" onclick="toggleAnymodelKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide AnyModel API Key">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+              </button>
+              <button type="button" onclick="deleteApiKey('anymodel')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete AnyModel key" aria-label="Delete AnyModel API key">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+              </button>
+            </div>
+            <div class="flex items-center gap-3 mt-4">
+              <button type="button" id="test-btn-anymodel" onclick="testProviderKey('anymodel')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
+              <span id="test-result-anymodel" class="text-sm leading-snug"></span>
+            </div>
+          </div>
+          <p class="s-note">AnyModel gives <strong class="text-slate-400">5,000,000 free tokens</strong> when you link Telegram in the <a href="https://anymodel.org" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">anymodel.org</a> dashboard; after that it is pay-per-token from one balance. The <strong class="text-slate-400">Free Models Auto Router (am/free)</strong> costs $0. Flagship models use your balance much faster — Claude Fable 5.2 has a <strong class="text-slate-400">x16 multiplier</strong>. Requests go to <code class="font-mono">anymodel.org/v1</code>. Stored locally in your browser only — never hardcoded, never shared.</p>
+        </div>
+
         <!-- ============ SUB-PAGE: NVIDIA key ============ -->
         <div class="settings-page hidden" id="spage-key-nvidia" data-title="NVIDIA">
           <h2 class="spage-title">NVIDIA API Key</h2>
@@ -2215,6 +2250,7 @@
                           <option value="freemodel">FreeModel · FREE</option>
                           <option value="bansos">Bansos · FREE</option>
                           <option value="groq">Groq · FREE</option>
+                          <option value="anymodel">AnyModel · 5M free tokens</option>
                           <option value="nomask">NoMask · FREE models</option>
                           <option value="gemini">Google Gemini · FREE tier</option>
                           <option value="inferway">Inferway · paid credits</option>
@@ -2262,6 +2298,11 @@
                             </button>
                             <button id="chip-gemini" onclick="pickFreeModel('gemini', 'gemini-2.5-flash')" class="s-opt-row">
                               <span class="s-opt-label">Gemini 2.5 Flash <span class="s-opt-sub">· Google</span></span>
+                              <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
+                              <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
+                            </button>
+                            <button id="chip-anymodel" onclick="pickFreeModel('anymodel', 'am/free')" class="s-opt-row">
+                              <span class="s-opt-label">Free Models Auto Router <span class="s-opt-sub">· AnyModel</span></span>
                               <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
                               <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
                             </button>
@@ -2390,6 +2431,22 @@
     ];
     const GROQ_MODEL_IDS = GROQ_MODELS.map(m => m.id);
     const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+    // AnyModel (anymodel.org) — OpenAI-compatible; linking Telegram grants
+    // 5,000,000 free tokens, then pay-per-token from one balance (billed as
+    // request tokens x model multiplier — flagships like Fable are x16).
+    const ANYMODEL_CHAT_ENDPOINT = 'https://anymodel.org/v1/chat/completions';
+    const ANYMODEL_MODELS = [
+      { id: 'am/free', label: 'Free Models Auto Router' },
+      { id: 'cx/gpt-6-luna', label: 'GPT-6 Luna' },
+      { id: 'amp/claude-haiku-5-5', label: 'Claude Haiku 5.5' },
+      { id: 'ag/gemini-3.1-flash-lite-preview', label: 'Gemini 3.1 Flash-Lite' },
+      { id: 'ds/deepseek-v4-flash-vision', label: 'DeepSeek V4 Flash Vision' },
+      { id: 'amp/claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
+      { id: 'cx/gpt-6.2-astra', label: 'GPT-6.2 Astra' },
+      { id: 'amp/claude-fable-5-2', label: 'Claude Fable 5.2 (x16 balance)' },
+    ];
+    const ANYMODEL_MODEL_IDS = ANYMODEL_MODELS.map(m => m.id);
+    const DEFAULT_ANYMODEL_MODEL = 'am/free';
     // NoMask image generation requires an explicit model ID; Recraft is the cheapest per image
     const DEFAULT_NOMASK_IMAGE_MODEL = 'recraft-v4-1-flash-v2';
     // NVIDIA hosted image models (NVCF genai endpoints — the model id goes in the URL path)
@@ -2425,6 +2482,7 @@
       freemodelApiKey: '',
       bansosApiKey: '',
       groqApiKey: '',
+      anymodelApiKey: '',
       magichourApiKey: '',
       customApiName: '',
       customApiKey: '',
@@ -2434,6 +2492,7 @@
       freemodelModel: DEFAULT_FREEMODEL_MODEL,
       bansosModel: DEFAULT_BANSOS_MODEL,
       groqModel: DEFAULT_GROQ_MODEL,
+      anymodelModel: DEFAULT_ANYMODEL_MODEL,
       chatProvider: 'inferway',
       imageProvider: 'nomask',
       endpoint: DEFAULT_ENDPOINT,
@@ -2500,6 +2559,7 @@
     const missingFreemodelBannerEl = document.getElementById('missing-freemodel-banner');
     const missingBansosBannerEl = document.getElementById('missing-bansos-banner');
     const missingGroqBannerEl = document.getElementById('missing-groq-banner');
+    const missingAnymodelBannerEl = document.getElementById('missing-anymodel-banner');
     const bansosRelayNoteEl = document.getElementById('bansos-relay-note');
     const freeModelsBarEl = document.getElementById('free-models-bar');
     const videoViewEl = document.getElementById('video-view');
@@ -2540,7 +2600,7 @@
       // Keep the Settings list row values live while typing in any field
       ['setting-display-name', 'setting-api-key', 'setting-seek-key', 'setting-nomask-key',
        'setting-nvidia-key', 'setting-gemini-key', 'setting-freemodel-key', 'setting-bansos-key',
-       'setting-groq-key', 'setting-magichour-key', 'setting-endpoint', 'setting-model']
+       'setting-groq-key', 'setting-anymodel-key', 'setting-magichour-key', 'setting-endpoint', 'setting-model']
         .forEach(id => {
           const el = document.getElementById(id);
           if (el) el.addEventListener('input', refreshSettingsStatuses);
@@ -2628,6 +2688,9 @@
         }
         if (!GROQ_MODEL_IDS.includes(settings.groqModel)) {
           settings.groqModel = DEFAULT_GROQ_MODEL;
+        }
+        if (!ANYMODEL_MODEL_IDS.includes(settings.anymodelModel)) {
+          settings.anymodelModel = DEFAULT_ANYMODEL_MODEL;
         }
         if (!settings.displayName || !String(settings.displayName).trim()) {
           settings.displayName = 'Rocky';
@@ -2729,7 +2792,7 @@
     }
 
     function getActiveProvider() {
-      return ['seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq'].includes(settings.chatProvider) ? settings.chatProvider : 'inferway';
+      return ['seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(settings.chatProvider) ? settings.chatProvider : 'inferway';
     }
 
     function getActiveChatModel() {
@@ -2740,6 +2803,7 @@
       if (p === 'freemodel') return settings.freemodelModel || DEFAULT_FREEMODEL_MODEL;
       if (p === 'bansos') return settings.bansosModel || DEFAULT_BANSOS_MODEL;
       if (p === 'groq') return settings.groqModel || DEFAULT_GROQ_MODEL;
+      if (p === 'anymodel') return settings.anymodelModel || DEFAULT_ANYMODEL_MODEL;
       return settings.model || DEFAULT_MODEL;
     }
 
@@ -2751,6 +2815,7 @@
       if (p === 'freemodel') return settings.freemodelApiKey;
       if (p === 'bansos') return settings.bansosApiKey;
       if (p === 'groq') return settings.groqApiKey;
+      if (p === 'anymodel') return settings.anymodelApiKey;
       return settings.apiKey;
     }
 
@@ -2767,12 +2832,14 @@
         options = BANSOS_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE</option>`);
       } else if (p === 'groq') {
         options = GROQ_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE</option>`);
+      } else if (p === 'anymodel') {
+        options = ANYMODEL_MODELS.map(m => `<option value="${m.id}">${m.label}${m.id === 'am/free' ? ' · FREE' : ''}</option>`);
       } else {
         options = PRESET_MODELS.map(m => `<option value="${m}">${m}</option>`);
       }
       options.push('<option value="__custom__">Custom Model...</option>');
       modelSelectEl.innerHTML = options.join('');
-      const known = p === 'nomask' ? NOMASK_FREE_MODELS : p === 'gemini' ? GEMINI_MODELS : p === 'freemodel' ? FREEMODEL_MODEL_IDS : p === 'bansos' ? BANSOS_MODEL_IDS : p === 'groq' ? GROQ_MODEL_IDS : PRESET_MODELS;
+      const known = p === 'nomask' ? NOMASK_FREE_MODELS : p === 'gemini' ? GEMINI_MODELS : p === 'freemodel' ? FREEMODEL_MODEL_IDS : p === 'bansos' ? BANSOS_MODEL_IDS : p === 'groq' ? GROQ_MODEL_IDS : p === 'anymodel' ? ANYMODEL_MODEL_IDS : PRESET_MODELS;
       const current = getActiveChatModel();
       modelSelectEl.value = known.includes(current) ? current : '__custom__';
     }
@@ -2906,6 +2973,7 @@
         'chip-nomask-solar': p === 'nomask' && m === 'solar-mini-4-5',
         'chip-nomask-nemo': p === 'nomask' && m === 'mistral-nemo',
         'chip-gemini': p === 'gemini',
+        'chip-anymodel': p === 'anymodel' && m === 'am/free',
       };
       Object.keys(states).forEach(id => {
         const el = document.getElementById(id);
@@ -2918,6 +2986,7 @@
       settings.chatProvider = provider;
       if (provider === 'nomask' && model) settings.nomaskChatModel = model;
       if (provider === 'gemini' && model) settings.geminiModel = model;
+      if (provider === 'anymodel' && model) settings.anymodelModel = model;
       persistSettings();
       syncModelUI();
       showToast('Free model: ' + getShortModelName(getActiveChatModel()));
@@ -2939,7 +3008,7 @@
 
     function handleProviderChange() {
       const val = providerSelectEl.value;
-      settings.chatProvider = ['seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq'].includes(val) ? val : 'inferway';
+      settings.chatProvider = ['seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(val) ? val : 'inferway';
       persistSettings();
       syncModelUI();
       const labels = {
@@ -2949,6 +3018,7 @@
         freemodel: 'FreeModel (FREE)',
         bansos: 'Bansos (FREE relay)',
         groq: 'Groq (FREE)',
+        anymodel: 'AnyModel (5M free tokens)',
         inferway: 'Inferway (paid credits)',
       };
       showToast('Provider: ' + labels[settings.chatProvider]);
@@ -2967,6 +3037,7 @@
       else if (p === 'freemodel') settings.freemodelModel = val;
       else if (p === 'bansos') settings.bansosModel = val;
       else if (p === 'groq') settings.groqModel = val;
+      else if (p === 'anymodel') settings.anymodelModel = val;
       else settings.model = val;
       persistSettings();
       syncModelUI();
@@ -2986,6 +3057,7 @@
       if (p === 'freemodel') return FREEMODEL_MODELS;
       if (p === 'bansos') return BANSOS_MODELS;
       if (p === 'groq') return GROQ_MODELS;
+      if (p === 'anymodel') return ANYMODEL_MODELS;
       return PRESET_MODELS.map(m => ({ id: m, label: getShortModelName(m) }));
     }
 
@@ -3015,6 +3087,7 @@
         freemodel: 'FreeModel',
         bansos: 'Bansos',
         groq: 'Groq',
+        anymodel: 'AnyModel',
         inferway: 'Inferway',
       };
       const titleText = 'Model · ' + (providerNames[getActiveProvider()] || '');
@@ -3073,6 +3146,7 @@
       else if (p === 'freemodel') settings.freemodelModel = modelId;
       else if (p === 'bansos') settings.bansosModel = modelId;
       else if (p === 'groq') settings.groqModel = modelId;
+      else if (p === 'anymodel') settings.anymodelModel = modelId;
       else if (p === 'inferway') settings.model = modelId;
       persistSettings();
       syncModelUI();
@@ -3093,6 +3167,7 @@
       document.getElementById('setting-freemodel-key').value = settings.freemodelApiKey || '';
       document.getElementById('setting-bansos-key').value = settings.bansosApiKey || '';
       document.getElementById('setting-groq-key').value = settings.groqApiKey || '';
+      document.getElementById('setting-anymodel-key').value = settings.anymodelApiKey || '';
       document.getElementById('setting-magichour-key').value = settings.magichourApiKey || '';
       document.getElementById('setting-custom-name').value = settings.customApiName || '';
       document.getElementById('setting-custom-key').value = settings.customApiKey || '';
@@ -3107,6 +3182,7 @@
         freemodel: 'FreeModel chat',
         bansos: 'Bansos chat',
         groq: 'Groq chat',
+        anymodel: 'AnyModel chat',
         inferway: 'Inferway',
       })[getActiveProvider()];
       document.getElementById('setting-system-prompt').value = settings.systemPrompt || '';
@@ -3129,6 +3205,7 @@
       missingFreemodelBannerEl.classList.toggle('hidden', extraBanner !== 'freemodel');
       missingBansosBannerEl.classList.toggle('hidden', extraBanner !== 'bansos');
       missingGroqBannerEl.classList.toggle('hidden', extraBanner !== 'groq');
+      missingAnymodelBannerEl.classList.toggle('hidden', extraBanner !== 'anymodel');
 
       // Reset clear button state
       const clearBtn = document.getElementById('clear-chats-btn');
@@ -3160,6 +3237,7 @@
       else if (extraBanner === 'freemodel') targetPage = 'key-freemodel';
       else if (extraBanner === 'bansos') targetPage = 'key-bansos';
       else if (extraBanner === 'groq') targetPage = 'key-groq';
+      else if (extraBanner === 'anymodel') targetPage = 'key-anymodel';
       if (targetPage) showSettingsPage(targetPage);
       else showSettingsMain();
     }
@@ -3240,6 +3318,7 @@
         freemodel: 'setting-freemodel-key',
         bansos: 'setting-bansos-key',
         groq: 'setting-groq-key',
+        anymodel: 'setting-anymodel-key',
         nvidia: 'setting-nvidia-key',
         magichour: 'setting-magichour-key',
         custom: 'setting-custom-key',
@@ -3297,7 +3376,7 @@
       const inputIds = {
         inferway: 'setting-api-key', seek: 'setting-seek-key', nomask: 'setting-nomask-key',
         gemini: 'setting-gemini-key', freemodel: 'setting-freemodel-key', bansos: 'setting-bansos-key',
-        groq: 'setting-groq-key', nvidia: 'setting-nvidia-key', magichour: 'setting-magichour-key',
+        groq: 'setting-groq-key', anymodel: 'setting-anymodel-key', nvidia: 'setting-nvidia-key', magichour: 'setting-magichour-key',
       };
       const input = document.getElementById(inputIds[provider]);
       const btn = document.getElementById('test-btn-' + provider);
@@ -3321,6 +3400,7 @@
       else if (provider === 'freemodel') url = 'https://freemodel.in/v1/models';
       else if (provider === 'bansos') url = 'https://bansos.gratis/v1/models';
       else if (provider === 'groq') url = 'https://api.groq.com/openai/v1/models';
+      else if (provider === 'anymodel') url = 'https://anymodel.org/v1/balance';
       else if (provider === 'nvidia') url = 'https://integrate.api.nvidia.com/v1/models';
       else if (provider === 'magichour') { url = 'https://api.magichour.ai/v1/video-projects/connection-check'; okExtra = [404]; }
       else return;
@@ -3334,8 +3414,21 @@
         const res = await fetch(url, { method: 'GET', headers, signal: controller.signal });
         clearTimeout(timer);
         if (res.ok || okExtra.includes(res.status)) {
-          out.textContent = 'Key works — provider accepted it.';
+          let okText = 'Key works — provider accepted it.';
+          if (provider === 'anymodel') {
+            try {
+              const data = await res.json();
+              const bal = [data && data.balance, data && data.tokens, data && data.balance_tokens,
+                           data && data.data && data.data.balance, data && data.data && data.data.tokens]
+                .find(v => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '' && !isNaN(Number(v))));
+              if (bal !== undefined) okText = 'Key works — balance: ' + Number(bal).toLocaleString() + ' tokens.';
+            } catch (_) { /* balance shape unknown — plain success is fine */ }
+          }
+          out.textContent = okText;
           out.style.color = '#4ade80';
+        } else if (provider === 'anymodel' && res.status === 402) {
+          out.textContent = 'Key reached AnyModel, but the balance is out or the key limit is reached (HTTP 402). Top up or raise the key limit in the anymodel.org dashboard.';
+          out.style.color = '#f0b35e';
         } else if (res.status === 401 || res.status === 403) {
           out.textContent = 'Key rejected by the provider (HTTP ' + res.status + '). Check the key and try again.';
           out.style.color = '#f08080';
@@ -3405,6 +3498,11 @@
       input.type = input.type === 'password' ? 'text' : 'password';
     }
 
+    function toggleAnymodelKeyVisibility() {
+      const input = document.getElementById('setting-anymodel-key');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
     function toggleMagichourKeyVisibility() {
       const input = document.getElementById('setting-magichour-key');
       input.type = input.type === 'password' ? 'text' : 'password';
@@ -3428,6 +3526,7 @@
       freemodel: { inputId: 'setting-freemodel-key', settingKey: 'freemodelApiKey', label: 'FreeModel' },
       bansos:    { inputId: 'setting-bansos-key',    settingKey: 'bansosApiKey',    label: 'Bansos' },
       groq:      { inputId: 'setting-groq-key',      settingKey: 'groqApiKey',      label: 'Groq' },
+      anymodel:  { inputId: 'setting-anymodel-key',  settingKey: 'anymodelApiKey',  label: 'AnyModel' },
       magichour: { inputId: 'setting-magichour-key', settingKey: 'magichourApiKey', label: 'Magic Hour' },
       custom:    { inputId: 'setting-custom-key',    settingKey: 'customApiKey',    label: 'Custom API' },
     };
@@ -3494,6 +3593,7 @@
       const newFreemodelKey = document.getElementById('setting-freemodel-key').value.trim();
       const newBansosKey = document.getElementById('setting-bansos-key').value.trim();
       const newGroqKey = document.getElementById('setting-groq-key').value.trim();
+      const newAnymodelKey = document.getElementById('setting-anymodel-key').value.trim();
       const newMagichourKey = document.getElementById('setting-magichour-key').value.trim();
       const newCustomName = document.getElementById('setting-custom-name').value.trim();
       const newCustomKey = document.getElementById('setting-custom-key').value.trim();
@@ -3515,6 +3615,7 @@
         freemodelApiKey: newFreemodelKey,
         bansosApiKey: newBansosKey,
         groqApiKey: newGroqKey,
+        anymodelApiKey: newAnymodelKey,
         magichourApiKey: newMagichourKey,
         customApiName: newCustomName,
         customApiKey: newCustomKey,
@@ -3528,6 +3629,7 @@
         freemodelModel: settings.freemodelModel || DEFAULT_FREEMODEL_MODEL,
         bansosModel: settings.bansosModel || DEFAULT_BANSOS_MODEL,
         groqModel: settings.groqModel || DEFAULT_GROQ_MODEL,
+        anymodelModel: settings.anymodelModel || DEFAULT_ANYMODEL_MODEL,
         systemPrompt: newSystemPrompt,
         temperature: isNaN(newTemp) ? 0.7 : newTemp,
         stream: newStream,
@@ -3539,6 +3641,7 @@
       else if (activeProvider === 'freemodel') settings.freemodelModel = newModel;
       else if (activeProvider === 'bansos') settings.bansosModel = newModel;
       else if (activeProvider === 'groq') settings.groqModel = newModel;
+      else if (activeProvider === 'anymodel') settings.anymodelModel = newModel;
       else settings.model = newModel;
 
       persistSettings();
@@ -4340,6 +4443,11 @@
           openSettingsModal(false, false, 'groq');
           return;
         }
+      } else if (activeProvider === 'anymodel') {
+        if (!settings.anymodelApiKey || !settings.anymodelApiKey.trim()) {
+          openSettingsModal(false, false, 'anymodel');
+          return;
+        }
       } else {
         // Require Inferway API key if using the default Inferway endpoint
         const isDefaultUrl = (settings.endpoint || DEFAULT_ENDPOINT).trim() === DEFAULT_ENDPOINT;
@@ -4468,7 +4576,7 @@
       });
 
       const activeProvider = getActiveProvider();
-      const providerLabels = { seek: '100milionseek', nomask: 'NoMask', gemini: 'Gemini', freemodel: 'FreeModel', bansos: 'Bansos', groq: 'Groq', inferway: 'Inferway' };
+      const providerLabels = { seek: '100milionseek', nomask: 'NoMask', gemini: 'Gemini', freemodel: 'FreeModel', bansos: 'Bansos', groq: 'Groq', anymodel: 'AnyModel', inferway: 'Inferway' };
       assistantMsg.providerLabel = providerLabels[activeProvider];
       let endpoint, activeApiKey;
       if (activeProvider === 'seek') {
@@ -4489,6 +4597,9 @@
       } else if (activeProvider === 'groq') {
         endpoint = GROQ_CHAT_ENDPOINT;
         activeApiKey = settings.groqApiKey;
+      } else if (activeProvider === 'anymodel') {
+        endpoint = ANYMODEL_CHAT_ENDPOINT;
+        activeApiKey = settings.anymodelApiKey;
       } else {
         endpoint = (settings.endpoint || DEFAULT_ENDPOINT).trim();
         activeApiKey = settings.apiKey;
@@ -4570,6 +4681,13 @@
           // Groq reports a wrong/expired key as HTTP 401 — point at the fix.
           if (activeProvider === 'groq' && /invalid api key|unauthorized/i.test(detail)) {
             errDetail += ' Check that the Groq API key in Settings is the right one — free keys are at console.groq.com.';
+          }
+          // AnyModel: 401 = bad key; 402 = balance out or this key's limit reached.
+          if (activeProvider === 'anymodel' && response.status === 401) {
+            errDetail += ' Check that the AnyModel API key in Settings is the right one — keys are in the anymodel.org dashboard.';
+          }
+          if (activeProvider === 'anymodel' && response.status === 402) {
+            errDetail += ' Your AnyModel balance is out or this key\'s limit is reached — top up or raise the key limit in the anymodel.org dashboard, or switch to the free am/free model.';
           }
           // Groq's free tier is rate-limited — hitting the cap just means wait a bit.
           if (activeProvider === 'groq' && /rate limit/i.test(detail)) {
