@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <!-- Puter.js: free Muse Glimmer 30B chat, no API key (user-pays) -->
+  <!-- Puter.js: free Muse Glimmer chat, no API key (user-pays) -->
   <script src="https://js.puter.com/v2/"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -2248,7 +2248,7 @@
                  for the existing JS; the visible picker is the simple row
                  list below. -->
             <select id="provider-select" onchange="handleProviderChange()" class="hidden" title="Chat provider" tabindex="-1" aria-hidden="true">
-                          <option value="puter">Muse 30B · FREE · no key</option>
+                          <option value="puter">Muse Glimmer · FREE · no key</option>
                           <option value="seek">100milionseek · FREE</option>
                           <option value="freemodel">FreeModel · FREE</option>
                           <option value="bansos">Bansos · FREE</option>
@@ -2285,7 +2285,7 @@
             <div id="free-models-bar">
                           <div class="s-opt-list">
                             <button id="chip-puter" onclick="pickFreeModel('puter', 'meta/muse-glimmer-30b')" class="s-opt-row">
-                              <span class="s-opt-label">Muse Glimmer 30B <span class="s-opt-sub">· Puter · no key</span></span>
+                              <span class="s-opt-label">Muse Glimmer <span class="s-opt-sub">· Puter · no key</span></span>
                               <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
                               <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
                             </button>
@@ -2455,11 +2455,11 @@
     ];
     const ANYMODEL_MODEL_IDS = ANYMODEL_MODELS.map(m => m.id);
     const DEFAULT_ANYMODEL_MODEL = 'am/free';
-    // Puter (puter.com) — Muse Glimmer 30B via Puter.js, FREE with no API key.
+    // Puter (puter.com) — Muse Glimmer via Puter.js, FREE with no API key.
     // User-pays model: each visitor's own free Puter account covers usage;
     // Puter may ask the visitor to sign in (free) on first use.
     const PUTER_MODELS = [
-      { id: 'meta/muse-glimmer-30b', label: 'Muse Glimmer 30B' },
+      { id: 'meta/muse-glimmer-30b', label: 'Muse Glimmer' },
     ];
     const PUTER_MODEL_IDS = PUTER_MODELS.map(m => m.id);
     const DEFAULT_PUTER_MODEL = 'meta/muse-glimmer-30b';
@@ -3045,7 +3045,7 @@
         bansos: 'Bansos (FREE relay)',
         groq: 'Groq (FREE)',
         anymodel: 'AnyModel (5M free tokens)',
-        puter: 'Muse 30B (FREE, no key)',
+        puter: 'Muse Glimmer (FREE, no key)',
         inferway: 'Inferway (paid credits)',
       };
       showToast('Provider: ' + labels[settings.chatProvider]);
@@ -3117,7 +3117,7 @@
         bansos: 'Bansos',
         groq: 'Groq',
         anymodel: 'AnyModel',
-        puter: 'Muse 30B · Puter',
+        puter: 'Muse Glimmer · Puter',
         inferway: 'Inferway',
       };
       const titleText = 'Model · ' + (providerNames[getActiveProvider()] || '');
@@ -3214,7 +3214,7 @@
         bansos: 'Bansos chat',
         groq: 'Groq chat',
         anymodel: 'AnyModel chat',
-        puter: 'Muse 30B chat (no key)',
+        puter: 'Muse Glimmer chat (no key)',
         inferway: 'Inferway',
       })[getActiveProvider()];
       document.getElementById('setting-system-prompt').value = settings.systemPrompt || '';
@@ -4483,7 +4483,7 @@
           return;
         }
       } else if (activeProvider === 'puter') {
-        // Muse 30B via Puter needs no API key — nothing to check.
+        // Muse Glimmer via Puter needs no API key — nothing to check.
       } else {
         // Require Inferway API key if using the default Inferway endpoint
         const isDefaultUrl = (settings.endpoint || DEFAULT_ENDPOINT).trim() === DEFAULT_ENDPOINT;
@@ -4612,14 +4612,14 @@
       });
 
       const activeProvider = getActiveProvider();
-      const providerLabels = { seek: '100milionseek', nomask: 'NoMask', gemini: 'Gemini', freemodel: 'FreeModel', bansos: 'Bansos', groq: 'Groq', anymodel: 'AnyModel', puter: 'Muse 30B', inferway: 'Inferway' };
+      const providerLabels = { seek: '100milionseek', nomask: 'NoMask', gemini: 'Gemini', freemodel: 'FreeModel', bansos: 'Bansos', groq: 'Groq', anymodel: 'AnyModel', puter: 'Muse Glimmer', inferway: 'Inferway' };
       assistantMsg.providerLabel = providerLabels[activeProvider];
-      // Muse Glimmer 30B via Puter.js — no API key, no fetch endpoint.
+      // Muse Glimmer via Puter.js — no API key, no fetch endpoint.
       // Streaming chunks arrive as part.text; stop button breaks the loop.
       if (activeProvider === 'puter') {
         try {
           if (typeof puter === 'undefined' || !puter.ai || typeof puter.ai.chat !== 'function') {
-            throw new Error('Muse 30B could not load (Puter.js blocked or offline). Check your connection, disable any blocker for js.puter.com, and try again.');
+            throw new Error('Muse Glimmer could not load (Puter.js blocked or offline). Check your connection, disable any blocker for js.puter.com, and try again.');
           }
           const stream = await puter.ai.chat(apiMessages, {
             model: getActiveChatModel(),
@@ -4656,10 +4656,10 @@
             assistantMsg.isError = true;
             const raw = (err && (err.message || err.error || String(err))) || 'Unknown error occurred.';
             assistantMsg.content = /sign|auth|login|popup|blocked/i.test(raw)
-              ? 'Muse 30B needs a free Puter sign-in. Allow the Puter popup, sign in (free), then send again. (' + raw + ')'
+              ? 'Muse Glimmer needs a free Puter sign-in. Allow the Puter popup, sign in (free), then send again. (' + raw + ')'
               : /quota|limit|balance|insufficient|rate/i.test(raw)
-                ? 'Muse 30B free limit reached on your Puter account — wait a bit and try again, or pick another free model in Settings. (' + raw + ')'
-                : 'Muse 30B error: ' + raw;
+                ? 'Muse Glimmer free limit reached on your Puter account — wait a bit and try again, or pick another free model in Settings. (' + raw + ')'
+                : 'Muse Glimmer error: ' + raw;
           }
         } finally {
           assistantMsg.streaming = false;
