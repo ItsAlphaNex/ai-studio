@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Puter.js: free Muse Glimmer 30B chat, no API key (user-pays) -->
+  <script src="https://js.puter.com/v2/"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -2246,6 +2248,7 @@
                  for the existing JS; the visible picker is the simple row
                  list below. -->
             <select id="provider-select" onchange="handleProviderChange()" class="hidden" title="Chat provider" tabindex="-1" aria-hidden="true">
+                          <option value="puter">Muse 30B · FREE · no key</option>
                           <option value="seek">100milionseek · FREE</option>
                           <option value="freemodel">FreeModel · FREE</option>
                           <option value="bansos">Bansos · FREE</option>
@@ -2281,6 +2284,11 @@
           <div class="s-card">
             <div id="free-models-bar">
                           <div class="s-opt-list">
+                            <button id="chip-puter" onclick="pickFreeModel('puter', 'meta/muse-glimmer-30b')" class="s-opt-row">
+                              <span class="s-opt-label">Muse Glimmer 30B <span class="s-opt-sub">· Puter · no key</span></span>
+                              <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
+                              <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
+                            </button>
                             <button id="chip-seek" onclick="pickFreeModel('seek')" class="s-opt-row">
                               <span class="s-opt-label">DeepSeek V4.1 Flash <span class="s-opt-sub">· 100milionseek</span></span>
                               <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
@@ -2447,6 +2455,14 @@
     ];
     const ANYMODEL_MODEL_IDS = ANYMODEL_MODELS.map(m => m.id);
     const DEFAULT_ANYMODEL_MODEL = 'am/free';
+    // Puter (puter.com) — Muse Glimmer 30B via Puter.js, FREE with no API key.
+    // User-pays model: each visitor's own free Puter account covers usage;
+    // Puter may ask the visitor to sign in (free) on first use.
+    const PUTER_MODELS = [
+      { id: 'meta/muse-glimmer-30b', label: 'Muse Glimmer 30B' },
+    ];
+    const PUTER_MODEL_IDS = PUTER_MODELS.map(m => m.id);
+    const DEFAULT_PUTER_MODEL = 'meta/muse-glimmer-30b';
     // NoMask image generation requires an explicit model ID; Recraft is the cheapest per image
     const DEFAULT_NOMASK_IMAGE_MODEL = 'recraft-v4-1-flash-v2';
     // NVIDIA hosted image models (NVCF genai endpoints — the model id goes in the URL path)
@@ -2493,6 +2509,7 @@
       bansosModel: DEFAULT_BANSOS_MODEL,
       groqModel: DEFAULT_GROQ_MODEL,
       anymodelModel: DEFAULT_ANYMODEL_MODEL,
+      puterModel: DEFAULT_PUTER_MODEL,
       chatProvider: 'inferway',
       imageProvider: 'nomask',
       endpoint: DEFAULT_ENDPOINT,
@@ -2692,6 +2709,9 @@
         if (!ANYMODEL_MODEL_IDS.includes(settings.anymodelModel)) {
           settings.anymodelModel = DEFAULT_ANYMODEL_MODEL;
         }
+        if (!PUTER_MODEL_IDS.includes(settings.puterModel)) {
+          settings.puterModel = DEFAULT_PUTER_MODEL;
+        }
         if (!settings.displayName || !String(settings.displayName).trim()) {
           settings.displayName = 'Rocky';
         }
@@ -2792,7 +2812,7 @@
     }
 
     function getActiveProvider() {
-      return ['seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(settings.chatProvider) ? settings.chatProvider : 'inferway';
+      return ['puter', 'seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(settings.chatProvider) ? settings.chatProvider : 'inferway';
     }
 
     function getActiveChatModel() {
@@ -2804,6 +2824,7 @@
       if (p === 'bansos') return settings.bansosModel || DEFAULT_BANSOS_MODEL;
       if (p === 'groq') return settings.groqModel || DEFAULT_GROQ_MODEL;
       if (p === 'anymodel') return settings.anymodelModel || DEFAULT_ANYMODEL_MODEL;
+      if (p === 'puter') return settings.puterModel || DEFAULT_PUTER_MODEL;
       return settings.model || DEFAULT_MODEL;
     }
 
@@ -2816,6 +2837,7 @@
       if (p === 'bansos') return settings.bansosApiKey;
       if (p === 'groq') return settings.groqApiKey;
       if (p === 'anymodel') return settings.anymodelApiKey;
+      if (p === 'puter') return 'no-key-needed'; // Puter needs no API key
       return settings.apiKey;
     }
 
@@ -2834,12 +2856,14 @@
         options = GROQ_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE</option>`);
       } else if (p === 'anymodel') {
         options = ANYMODEL_MODELS.map(m => `<option value="${m.id}">${m.label}${m.id === 'am/free' ? ' · FREE' : ''}</option>`);
+      } else if (p === 'puter') {
+        options = PUTER_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE · no key</option>`);
       } else {
         options = PRESET_MODELS.map(m => `<option value="${m}">${m}</option>`);
       }
-      options.push('<option value="__custom__">Custom Model...</option>');
+      if (p !== 'puter') options.push('<option value="__custom__">Custom Model...</option>');
       modelSelectEl.innerHTML = options.join('');
-      const known = p === 'nomask' ? NOMASK_FREE_MODELS : p === 'gemini' ? GEMINI_MODELS : p === 'freemodel' ? FREEMODEL_MODEL_IDS : p === 'bansos' ? BANSOS_MODEL_IDS : p === 'groq' ? GROQ_MODEL_IDS : p === 'anymodel' ? ANYMODEL_MODEL_IDS : PRESET_MODELS;
+      const known = p === 'nomask' ? NOMASK_FREE_MODELS : p === 'gemini' ? GEMINI_MODELS : p === 'freemodel' ? FREEMODEL_MODEL_IDS : p === 'bansos' ? BANSOS_MODEL_IDS : p === 'groq' ? GROQ_MODEL_IDS : p === 'anymodel' ? ANYMODEL_MODEL_IDS : p === 'puter' ? PUTER_MODEL_IDS : PRESET_MODELS;
       const current = getActiveChatModel();
       modelSelectEl.value = known.includes(current) ? current : '__custom__';
     }
@@ -2974,6 +2998,7 @@
         'chip-nomask-nemo': p === 'nomask' && m === 'mistral-nemo',
         'chip-gemini': p === 'gemini',
         'chip-anymodel': p === 'anymodel' && m === 'am/free',
+        'chip-puter': p === 'puter',
       };
       Object.keys(states).forEach(id => {
         const el = document.getElementById(id);
@@ -2987,6 +3012,7 @@
       if (provider === 'nomask' && model) settings.nomaskChatModel = model;
       if (provider === 'gemini' && model) settings.geminiModel = model;
       if (provider === 'anymodel' && model) settings.anymodelModel = model;
+      if (provider === 'puter' && model) settings.puterModel = model;
       persistSettings();
       syncModelUI();
       showToast('Free model: ' + getShortModelName(getActiveChatModel()));
@@ -3008,7 +3034,7 @@
 
     function handleProviderChange() {
       const val = providerSelectEl.value;
-      settings.chatProvider = ['seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(val) ? val : 'inferway';
+      settings.chatProvider = ['puter', 'seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(val) ? val : 'inferway';
       persistSettings();
       syncModelUI();
       const labels = {
@@ -3019,6 +3045,7 @@
         bansos: 'Bansos (FREE relay)',
         groq: 'Groq (FREE)',
         anymodel: 'AnyModel (5M free tokens)',
+        puter: 'Muse 30B (FREE, no key)',
         inferway: 'Inferway (paid credits)',
       };
       showToast('Provider: ' + labels[settings.chatProvider]);
@@ -3038,6 +3065,7 @@
       else if (p === 'bansos') settings.bansosModel = val;
       else if (p === 'groq') settings.groqModel = val;
       else if (p === 'anymodel') settings.anymodelModel = val;
+      else if (p === 'puter') settings.puterModel = val;
       else settings.model = val;
       persistSettings();
       syncModelUI();
@@ -3058,6 +3086,7 @@
       if (p === 'bansos') return BANSOS_MODELS;
       if (p === 'groq') return GROQ_MODELS;
       if (p === 'anymodel') return ANYMODEL_MODELS;
+      if (p === 'puter') return PUTER_MODELS;
       return PRESET_MODELS.map(m => ({ id: m, label: getShortModelName(m) }));
     }
 
@@ -3088,6 +3117,7 @@
         bansos: 'Bansos',
         groq: 'Groq',
         anymodel: 'AnyModel',
+        puter: 'Muse 30B · Puter',
         inferway: 'Inferway',
       };
       const titleText = 'Model · ' + (providerNames[getActiveProvider()] || '');
@@ -3103,7 +3133,7 @@
           </button>
         `;
       }).join('');
-      if (getActiveProvider() !== 'seek') {
+      if (getActiveProvider() !== 'seek' && getActiveProvider() !== 'puter') {
         html += `
           <button onclick="pickModelFromPicker('__custom__')" class="opt-card">
             <span class="opt-label">Custom Model...</span>
@@ -3147,6 +3177,7 @@
       else if (p === 'bansos') settings.bansosModel = modelId;
       else if (p === 'groq') settings.groqModel = modelId;
       else if (p === 'anymodel') settings.anymodelModel = modelId;
+      else if (p === 'puter') settings.puterModel = modelId;
       else if (p === 'inferway') settings.model = modelId;
       persistSettings();
       syncModelUI();
@@ -3183,6 +3214,7 @@
         bansos: 'Bansos chat',
         groq: 'Groq chat',
         anymodel: 'AnyModel chat',
+        puter: 'Muse 30B chat (no key)',
         inferway: 'Inferway',
       })[getActiveProvider()];
       document.getElementById('setting-system-prompt').value = settings.systemPrompt || '';
@@ -3630,6 +3662,7 @@
         bansosModel: settings.bansosModel || DEFAULT_BANSOS_MODEL,
         groqModel: settings.groqModel || DEFAULT_GROQ_MODEL,
         anymodelModel: settings.anymodelModel || DEFAULT_ANYMODEL_MODEL,
+        puterModel: settings.puterModel || DEFAULT_PUTER_MODEL,
         systemPrompt: newSystemPrompt,
         temperature: isNaN(newTemp) ? 0.7 : newTemp,
         stream: newStream,
@@ -3642,6 +3675,7 @@
       else if (activeProvider === 'bansos') settings.bansosModel = newModel;
       else if (activeProvider === 'groq') settings.groqModel = newModel;
       else if (activeProvider === 'anymodel') settings.anymodelModel = newModel;
+      else if (activeProvider === 'puter') settings.puterModel = newModel;
       else settings.model = newModel;
 
       persistSettings();
@@ -4448,6 +4482,8 @@
           openSettingsModal(false, false, 'anymodel');
           return;
         }
+      } else if (activeProvider === 'puter') {
+        // Muse 30B via Puter needs no API key — nothing to check.
       } else {
         // Require Inferway API key if using the default Inferway endpoint
         const isDefaultUrl = (settings.endpoint || DEFAULT_ENDPOINT).trim() === DEFAULT_ENDPOINT;
@@ -4576,8 +4612,69 @@
       });
 
       const activeProvider = getActiveProvider();
-      const providerLabels = { seek: '100milionseek', nomask: 'NoMask', gemini: 'Gemini', freemodel: 'FreeModel', bansos: 'Bansos', groq: 'Groq', anymodel: 'AnyModel', inferway: 'Inferway' };
+      const providerLabels = { seek: '100milionseek', nomask: 'NoMask', gemini: 'Gemini', freemodel: 'FreeModel', bansos: 'Bansos', groq: 'Groq', anymodel: 'AnyModel', puter: 'Muse 30B', inferway: 'Inferway' };
       assistantMsg.providerLabel = providerLabels[activeProvider];
+      // Muse Glimmer 30B via Puter.js — no API key, no fetch endpoint.
+      // Streaming chunks arrive as part.text; stop button breaks the loop.
+      if (activeProvider === 'puter') {
+        try {
+          if (typeof puter === 'undefined' || !puter.ai || typeof puter.ai.chat !== 'function') {
+            throw new Error('Muse 30B could not load (Puter.js blocked or offline). Check your connection, disable any blocker for js.puter.com, and try again.');
+          }
+          const stream = await puter.ai.chat(apiMessages, {
+            model: getActiveChatModel(),
+            stream: settings.stream !== false,
+          });
+          if (settings.stream !== false && stream && typeof stream[Symbol.asyncIterator] === 'function') {
+            for await (const part of stream) {
+              if (abortController && abortController.signal.aborted) {
+                const abortErr = new Error('Aborted');
+                abortErr.name = 'AbortError';
+                throw abortErr;
+              }
+              const delta = part && typeof part.text === 'string' ? part.text : '';
+              if (delta) {
+                assistantMsg.content += delta;
+                updateStreamingMessageDOM(chat.messages.length - 1, assistantMsg.content);
+              }
+            }
+          } else {
+            let replyText = '';
+            if (typeof stream === 'string') replyText = stream;
+            else if (stream && stream.message) {
+              const c = stream.message.content;
+              if (typeof c === 'string') replyText = c;
+              else if (Array.isArray(c)) replyText = c.map(part => typeof part === 'string' ? part : ((part && part.text) || '')).join('');
+            } else if (stream && typeof stream.text === 'string') replyText = stream.text;
+            assistantMsg.content = replyText || '(Empty response from model)';
+          }
+          if (!assistantMsg.content) assistantMsg.content = '(Empty response from model)';
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            if (!assistantMsg.content) assistantMsg.content = '_Generation stopped._';
+          } else {
+            assistantMsg.isError = true;
+            const raw = (err && (err.message || err.error || String(err))) || 'Unknown error occurred.';
+            assistantMsg.content = /sign|auth|login|popup|blocked/i.test(raw)
+              ? 'Muse 30B needs a free Puter sign-in. Allow the Puter popup, sign in (free), then send again. (' + raw + ')'
+              : /quota|limit|balance|insufficient|rate/i.test(raw)
+                ? 'Muse 30B free limit reached on your Puter account — wait a bit and try again, or pick another free model in Settings. (' + raw + ')'
+                : 'Muse 30B error: ' + raw;
+          }
+        } finally {
+          assistantMsg.streaming = false;
+          setGeneratingState(false);
+          abortController = null;
+          persistChats();
+          renderActiveChat();
+          if (pendingVoiceReply) {
+            pendingVoiceReply = false;
+            if (!assistantMsg.isError && assistantMsg.content) speakReplyText(assistantMsg.content);
+          }
+        }
+        return;
+      }
+
       let endpoint, activeApiKey;
       if (activeProvider === 'seek') {
         endpoint = SEEK_ENDPOINT;
