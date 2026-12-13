@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AI Studio — Inferway Chat</title>
+  <title>AI Studio — Muse Glimmer</title>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -532,7 +532,7 @@
        screenshot. Unselected = dim grey text, thin grey border on a dark
        card. Selected = bright white border, white bold text, and a white
        circle with a black checkmark on the right. Used by the model
-       picker popup and the Image / Video studio option rows. (Settings
+       picker popup option rows. (Settings
        uses the simple .s-opt-row list rows instead.) --- */
     .opt-list {
       display: flex;
@@ -719,10 +719,6 @@
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     }
 
-    /* --- Image / Video studios: floating composers, notices, gallery cards --- */
-    #image-view .shadow-lg, #video-view .shadow-lg {
-      box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.6), 0 5px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-    }
     #img-error, #vid-error, #img-key-needed, #vid-key-needed {
       box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
@@ -1147,10 +1143,10 @@
           </div>
           <div class="text-left min-w-0">
             <div class="text-xs font-medium text-slate-200">Settings</div>
-            <div id="sidebar-model-badge" class="text-[11px] font-mono text-accent-emerald truncate">claude-fable-5.2</div>
+            <div id="sidebar-model-badge" class="text-[11px] font-mono text-accent-emerald truncate">Muse Glimmer</div>
           </div>
         </div>
-        <span id="api-key-indicator" class="w-2 h-2 rounded-full bg-amber-400 shrink-0" title="API Key status"></span>
+        <span id="api-key-indicator" class="w-2 h-2 rounded-full bg-accent-emerald shrink-0" title="Muse Glimmer ready"></span>
       </button>
     </div>
   </aside>
@@ -1176,28 +1172,15 @@
         </svg>
       </button>
 
-      <!-- Model Picker: opened from the composer model pill, the welcome-screen
-           pill, or the voice screen — the active provider's models, current
-           one checkmarked -->
+      <!-- Model Picker: Muse Glimmer only -->
       <div id="top-model-picker" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-1 z-40 w-[21rem] max-w-[92vw] rounded-[24px] bg-[#1c1c1c] border border-[#2e2e2e] shadow-2xl p-3.5 max-h-[52vh] overflow-y-auto">
         <div id="top-model-picker-title" class="px-1 pb-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Model</div>
         <div id="top-model-picker-list" class="opt-list"></div>
       </div>
     </header>
 
-    <!-- Rounded sheet: chat feed, studios, composer & bottom nav live inside it.
-         Provider / model / tab / free-model controls live in Settings now. -->
+    <!-- Rounded sheet: chat feed, composer & bottom nav live inside it. -->
     <div class="flex-1 flex flex-col min-h-0 bg-obsidian-surface rounded-t-[28px] border-t border-[#232323] overflow-hidden relative">
-
-    <!-- 100milionseek Relay Note (chat tab only, when the relay provider is active) -->
-    <div id="seek-relay-note" class="hidden px-3 sm:px-5 py-2 text-[11px] sm:text-xs leading-relaxed text-amber-200 bg-amber-500/10 border-b border-amber-500/25 shrink-0">
-      Chatting via <strong class="text-amber-300">100milionseek</strong> — a free third-party relay (not official DeepSeek) with 100M free tokens/day. Use it only for non-sensitive chats.
-    </div>
-
-    <!-- Bansos Relay Note (chat tab only, when the Bansos provider is active) -->
-    <div id="bansos-relay-note" class="hidden px-3 sm:px-5 py-2 text-[11px] sm:text-xs leading-relaxed text-amber-200 bg-amber-500/10 border-b border-amber-500/25 shrink-0">
-      Chatting via <strong class="text-amber-300">Bansos</strong> — a free third-party relay run by an unknown operator (not the model makers). Use it only for non-sensitive chats. It can be busy — if it says the queue is full, wait a moment and retry.
-    </div>
 
     <!-- Scrollable Chat Feed -->
     <main id="chat-scroll-container" class="flex-1 overflow-y-auto px-3 sm:px-6 py-5">
@@ -1219,216 +1202,6 @@
       </div>
     </main>
 
-    <!-- Image Studio View -->
-    <section id="image-view" class="hidden flex-1 flex-col min-h-0">
-      <div class="flex-1 overflow-y-auto px-3 sm:px-6 py-6">
-        <div class="max-w-3xl mx-auto w-full">
-          <div class="flex items-center gap-3 mb-2">
-            <div class="w-10 h-10 rounded-xl bg-obsidian-elevated border border-obsidian-border flex items-center justify-center">
-              <svg class="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Image Studio</h2>
-          </div>
-          <p class="text-sm text-slate-400 mb-5">
-            Describe an image and generate it with the <span class="text-accent-cyan font-mono text-xs sm:text-sm">NoMask</span> or <span class="text-accent-cyan font-mono text-xs sm:text-sm">NVIDIA</span> image API — pick a provider below. Every image is labelled with the API that made it.
-          </p>
-
-          <!-- Key Needed Notice -->
-          <div id="img-key-needed" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 mb-5">
-            <div id="img-key-needed-title" class="font-semibold text-amber-300 mb-1">NoMask API key needed</div>
-            <p id="img-key-needed-text" class="text-amber-100/90 text-xs sm:text-sm leading-relaxed mb-3">Image generation uses your own NoMask API key. Add it once in Settings — it stays only in your browser, masked, and is never shared.</p>
-            <button onclick="openSettingsModal(false)" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-100 text-xs font-medium transition">Open Settings</button>
-          </div>
-
-          <!-- Plain Error Box -->
-          <div id="img-error" class="hidden p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-200 mb-5">
-            <div class="font-semibold text-rose-300 mb-1">Image Request Error</div>
-            <div id="img-error-text" class="text-xs sm:text-sm leading-relaxed"></div>
-          </div>
-
-          <!-- Gallery -->
-          <div id="img-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-          <div id="img-empty" class="py-12 text-center text-sm text-slate-500">No images yet. Write a prompt below and tap Generate.</div>
-        </div>
-      </div>
-
-      <!-- Image Composer -->
-      <div class="p-3 sm:p-4 border-t border-obsidian-border glass shrink-0">
-        <div class="max-w-3xl mx-auto w-full">
-          <div class="bg-[#262626] border border-[#333333] focus-within:border-[#4a4a4a] rounded-2xl p-2 shadow-lg transition">
-            <textarea
-              id="img-prompt"
-              rows="2"
-              placeholder="Describe the image you want... (Enter to generate, Shift+Enter for new line)"
-              class="w-full bg-transparent text-sm sm:text-base text-slate-100 placeholder-slate-500 px-3 py-2 outline-none resize-none max-h-32 leading-relaxed"
-            ></textarea>
-            <!-- Studio option cards: the selects stay in the page, hidden,
-                 as the value stores; the big rounded cards below are what
-                 you tap, and they set the select values. -->
-            <select id="img-provider" onchange="handleImageProviderChange()" class="hidden" title="Image provider" tabindex="-1" aria-hidden="true">
-              <option value="nomask">NoMask</option>
-              <option value="nvidia">NVIDIA</option>
-            </select>
-            <select id="img-size" class="hidden" tabindex="-1" aria-hidden="true">
-              <option value="1024x1024">Square · 1024×1024</option>
-              <option value="1024x1536">Portrait · 1024×1536</option>
-              <option value="1536x1024">Landscape · 1536×1024</option>
-            </select>
-            <select id="img-nvidia-model" class="hidden" title="NVIDIA image model" tabindex="-1" aria-hidden="true">
-              <option value="black-forest-labs/flux.1-schnell">FLUX.1 Schnell</option>
-              <option value="black-forest-labs/flux.1-dev">FLUX.1 Dev</option>
-            </select>
-            <div class="px-1 pb-1 space-y-3">
-              <div>
-                <span class="block text-xs font-medium text-slate-400 mb-1.5">Provider</span>
-                <div id="img-provider-options" class="opt-row"></div>
-              </div>
-              <div>
-                <span class="block text-xs font-medium text-slate-400 mb-1.5">Size</span>
-                <div id="img-size-options" class="opt-row"></div>
-              </div>
-              <div id="img-nvidia-model-group" class="hidden">
-                <span class="block text-xs font-medium text-slate-400 mb-1.5">Image model</span>
-                <div id="img-nvidia-model-options" class="opt-row"></div>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <input id="img-model" type="text" placeholder="Model ID (default: recraft-v4-1-flash-v2)" autocomplete="off" class="bg-obsidian-elevated border border-obsidian-border focus:border-[#d97757]/50 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-slate-100 placeholder-slate-500 outline-none transition w-44" />
-                <button id="img-generate-btn" onclick="generateImage()" class="ml-auto px-4 py-2.5 rounded-xl bg-[#d97757] hover:bg-[#c96647] text-white text-xs sm:text-sm font-semibold transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed shrink-0">
-                  Generate Image
-                </button>
-              </div>
-            </div>
-          </div>
-          <p class="text-[11px] text-center text-slate-500 mt-2">
-            Images are generated by the selected provider using your own key.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Video Studio View -->
-    <section id="video-view" class="hidden flex-1 flex-col min-h-0">
-      <div class="flex-1 overflow-y-auto px-3 sm:px-6 py-6">
-        <div class="max-w-3xl mx-auto w-full">
-          <div class="flex items-center gap-3 mb-2">
-            <div class="w-10 h-10 rounded-xl bg-obsidian-elevated border border-obsidian-border flex items-center justify-center">
-              <svg class="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
-              </svg>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Video Studio</h2>
-          </div>
-          <p class="text-sm text-slate-400 mb-4">
-            Describe a video and generate it with <span class="text-accent-cyan font-mono text-xs sm:text-sm">NVIDIA Cosmos</span> (text-to-video, or image-to-video with an uploaded image) or <span class="text-accent-cyan font-mono text-xs sm:text-sm">Magic Hour</span> (text-to-video) — using your own API keys from Settings.
-          </p>
-
-          <!-- Honest Notes -->
-          <div class="p-4 rounded-2xl bg-[#262626] border border-obsidian-border text-slate-300 mb-5">
-            <div class="font-semibold text-slate-100 mb-1.5 text-sm">Before you generate</div>
-            <ul class="text-xs sm:text-sm leading-relaxed space-y-1.5 list-disc ml-4 text-slate-400">
-              <li>Video generation is <strong class="text-slate-200">slow — expect a few minutes</strong> per clip. Keep this tab open while it renders.</li>
-              <li>It runs on <strong class="text-slate-200">your own provider key and that provider's credits/quota</strong>. If the account has no credits or quota left, the provider will refuse the job.</li>
-              <li><strong class="text-slate-200">NoMask has no video endpoint</strong>, so it can't make videos here.</li>
-              <li>The <strong class="text-slate-200">Bansos key does not work for video</strong> — Bansos is chat/text only (9 chat models, no video model and no video endpoint).</li>
-            </ul>
-          </div>
-
-          <!-- Key Needed Notice -->
-          <div id="vid-key-needed" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 mb-5">
-            <div id="vid-key-needed-title" class="font-semibold text-amber-300 mb-1">NVIDIA API key needed</div>
-            <p id="vid-key-needed-text" class="text-amber-100/90 text-xs sm:text-sm leading-relaxed mb-3">Video generation uses your own API key. Add it once in Settings — it stays only in your browser, masked, and is never shared.</p>
-            <button onclick="openSettingsModal(false)" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-100 text-xs font-medium transition">Open Settings</button>
-          </div>
-
-          <!-- Plain Error Box -->
-          <div id="vid-error" class="hidden p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-200 mb-5">
-            <div class="font-semibold text-rose-300 mb-1">Video Request Error</div>
-            <div id="vid-error-text" class="text-xs sm:text-sm leading-relaxed"></div>
-          </div>
-
-          <!-- Gallery -->
-          <div id="vid-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-          <div id="vid-empty" class="py-12 text-center text-sm text-slate-500">No videos yet. Write a prompt below and tap Generate Video.</div>
-        </div>
-      </div>
-
-      <!-- Video Composer -->
-      <div class="p-3 sm:p-4 border-t border-obsidian-border glass shrink-0">
-        <div class="max-w-3xl mx-auto w-full">
-          <div class="bg-[#262626] border border-[#333333] focus-within:border-[#4a4a4a] rounded-2xl p-2 shadow-lg transition">
-            <textarea
-              id="vid-prompt"
-              rows="2"
-              placeholder="Describe the video you want... (Enter to generate, Shift+Enter for new line)"
-              class="w-full bg-transparent text-sm sm:text-base text-slate-100 placeholder-slate-500 px-3 py-2 outline-none resize-none max-h-32 leading-relaxed"
-            ></textarea>
-
-            <!-- Optional start image (image-to-video, NVIDIA) -->
-            <div id="vid-image-preview-wrap" class="hidden items-center gap-2.5 px-3 pb-1">
-              <img id="vid-image-preview" alt="Start image for image-to-video" class="w-12 h-12 rounded-lg object-cover border border-obsidian-border" />
-              <div class="text-xs text-slate-400 leading-snug">Start image attached — NVIDIA will animate it (image-to-video).<br/>Magic Hour ignores the image and uses the prompt only.</div>
-              <button type="button" onclick="clearVideoImage()" class="ml-auto px-2.5 py-1.5 rounded-lg bg-obsidian-elevated border border-obsidian-border text-slate-300 text-xs hover:text-white transition shrink-0">Remove</button>
-            </div>
-
-            <!-- Studio option cards: the selects stay in the page, hidden,
-                 as the value stores; the big rounded cards below are what
-                 you tap, and they set the select values. -->
-            <select id="vid-provider" onchange="handleVideoProviderChange()" class="hidden" title="Video provider" tabindex="-1" aria-hidden="true">
-              <option value="nvidia">NVIDIA Cosmos</option>
-              <option value="magichour">Magic Hour</option>
-            </select>
-            <select id="vid-nvidia-model" class="hidden" title="NVIDIA Cosmos video model" tabindex="-1" aria-hidden="true">
-              <option value="nvidia/cosmos-predict1-7b">Cosmos Predict1 7B</option>
-              <option value="nvidia/cosmos-predict2-2b">Cosmos Predict2 2B</option>
-            </select>
-            <select id="vid-resolution" class="hidden" title="Resolution / aspect" tabindex="-1" aria-hidden="true">
-              <option value="960x540">Landscape · 960×540</option>
-              <option value="540x960">Portrait · 540×960</option>
-              <option value="768x768">Square · 768×768</option>
-            </select>
-            <select id="vid-duration" class="hidden" title="Duration" tabindex="-1" aria-hidden="true">
-              <option value="5">5 seconds</option>
-              <option value="10">10 seconds</option>
-              <option value="15">15 seconds</option>
-              <option value="30">30 seconds</option>
-            </select>
-            <div class="px-1 pb-1 space-y-3">
-              <div>
-                <span class="block text-xs font-medium text-slate-400 mb-1.5">Provider</span>
-                <div id="vid-provider-options" class="opt-row"></div>
-              </div>
-              <div id="vid-nvidia-model-group">
-                <span class="block text-xs font-medium text-slate-400 mb-1.5">Model</span>
-                <div id="vid-nvidia-model-options" class="opt-row"></div>
-              </div>
-              <div>
-                <span class="block text-xs font-medium text-slate-400 mb-1.5">Size</span>
-                <div id="vid-resolution-options" class="opt-row"></div>
-              </div>
-              <div>
-                <span class="block text-xs font-medium text-slate-400 mb-1.5">Duration</span>
-                <div id="vid-duration-options" class="opt-row"></div>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <label for="vid-image-input" class="px-3 py-2 rounded-xl bg-obsidian-elevated hover:bg-[#383838] border border-obsidian-border text-slate-200 text-xs sm:text-sm font-medium cursor-pointer transition" title="Optional start image for image-to-video (NVIDIA)">
-                  + Image
-                </label>
-                <input id="vid-image-input" type="file" accept="image/*" class="hidden" onchange="handleVideoImageSelect(event)" />
-                <button id="vid-generate-btn" onclick="generateVideo()" class="ml-auto px-4 py-2.5 rounded-xl bg-[#d97757] hover:bg-[#c96647] text-white text-xs sm:text-sm font-semibold transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed shrink-0">
-                  Generate Video
-                </button>
-              </div>
-            </div>
-          </div>
-          <p class="text-[11px] text-center text-slate-500 mt-2">
-            Videos are generated by the selected provider using your own key. Generation usually takes a few minutes.
-          </p>
-        </div>
-      </div>
-    </section>
-
     <!-- Bottom Composer: large rounded pill bar -->
     <footer id="chat-composer" class="px-3 sm:px-4 pt-1 pb-1 shrink-0">
       <div class="max-w-3xl mx-auto w-full">
@@ -1444,14 +1217,6 @@
               <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
               New Chat
             </button>
-            <button onclick="closePlusMenu(); switchTab('image')" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-white/5 text-sm text-slate-100 text-left transition">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-              Image Studio
-            </button>
-            <button onclick="closePlusMenu(); switchTab('video')" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-white/5 text-sm text-slate-100 text-left transition">
-              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" /></svg>
-              Video Studio
-            </button>
             <button onclick="closePlusMenu(); openSettingsModal()" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-white/5 text-sm text-slate-100 text-left transition">
               <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               Settings
@@ -1461,7 +1226,7 @@
           <!-- Model pill: hidden in the idle slim pill; appears in the bottom
                row only while typing (expanded composer). Opens the model picker. -->
           <button id="composer-model-pill" onclick="toggleTopModelPicker(event)" title="Switch model" aria-label="Switch model">
-            <span id="composer-model-pill-label" class="truncate">claude-fable-5.2</span>
+            <span id="composer-model-pill-label" class="truncate">Muse Glimmer</span>
           </button>
 
           <textarea
@@ -1498,12 +1263,12 @@
           </button>
         </div>
         <p class="text-[11px] text-center text-slate-500 mt-1.5">
-          AI Studio stores your chats &amp; API key locally in your browser.
+          AI Studio stores your chats locally in your browser. Muse Glimmer is free — no API key needed.
         </p>
       </div>
     </footer>
 
-    <!-- Bottom Navigation: Chat · Projects · Code · Files -->
+    <!-- Bottom Navigation: Chat · Projects · Code -->
     <nav id="bottom-nav" class="shrink-0 px-4 sm:px-8 pt-1">
       <div class="max-w-md mx-auto flex items-center gap-1">
         <button id="nav-chat" onclick="switchTab('chat')" class="flex-1 flex items-center justify-center py-2.5 rounded-full bg-obsidian-elevated text-white transition" title="Chat" aria-label="Chat">
@@ -1519,11 +1284,6 @@
         <button id="nav-code" onclick="startCodeChat()" class="flex-1 flex items-center justify-center py-2.5 rounded-full text-slate-400 hover:text-white transition" title="Code — start a coding chat" aria-label="Code">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5L3.75 12l4.5 4.5M15.75 7.5l4.5 4.5-4.5 4.5" />
-          </svg>
-        </button>
-        <button id="nav-files" onclick="switchTab('image')" class="flex-1 flex items-center justify-center py-2.5 rounded-full text-slate-400 hover:text-white transition" title="Files — Image Studio" aria-label="Files">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 4.5h2.5A2.75 2.75 0 0121 7.25v9a2.75 2.75 0 01-2.75 2.75h-2.5m0-14.5v14.5m0-14.5H8.25A2.75 2.75 0 005.5 7.25v9A2.75 2.75 0 008.25 19h7.5" />
           </svg>
         </button>
       </div>
@@ -1573,7 +1333,7 @@
         </svg>
       </button>
       <button id="voice-model-pill" onclick="voiceModelAction()" class="h-12 pl-4 pr-3 rounded-full bg-[#232326] hover:bg-[#2c2c30] flex items-center gap-1.5 text-slate-100 min-w-0" title="Switch model" aria-label="Switch model">
-        <span id="voice-model-pill-label" class="text-[15px] truncate max-w-[34vw]">claude-fable-5.2</span>
+        <span id="voice-model-pill-label" class="text-[15px] truncate max-w-[34vw]">Muse Glimmer</span>
         <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4M8 15l4 4 4-4" />
         </svg>
@@ -1618,7 +1378,7 @@
         <!-- ============ MAIN SETTINGS LIST ============ -->
         <div id="settings-main">
           <h2 class="text-[32px] leading-tight font-bold text-white mt-2 mb-1">Settings</h2>
-          <p class="text-sm text-slate-500 mb-2">Keys stay only in your browser, masked — never shared.</p>
+          <p class="text-sm text-slate-500 mb-2">Muse Glimmer chat — free, no API key needed.</p>
 
           <!-- Profile -->
           <h3 class="s-section-title">Profile</h3>
@@ -1674,7 +1434,7 @@
               <span class="s-icon" style="background:#4e6b9a"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h13m0 0l-4-4m4 4l-4 4M16 17H3m0 0l4 4m-4-4l4-4" /></svg></span>
               <span class="flex-1 min-w-0 text-left">
                 <span class="block text-[15px] text-slate-100">Chat provider</span>
-                <span class="block text-xs text-slate-500">Where chat replies come from</span>
+                <span class="block text-xs text-slate-500">Muse Glimmer · free · no key</span>
               </span>
               <span id="srow-provider-val" class="s-status"></span>
               <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
@@ -1683,152 +1443,23 @@
               <span class="s-icon" style="background:#4f7d7a"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.5 4.75L12 12.5 3.5 7.75 12 3zm-7.4 8.1L12 15.25l7.4-4.15M4.6 15.4L12 19.5l7.4-4.1" /></svg></span>
               <span class="flex-1 min-w-0 text-left">
                 <span class="block text-[15px] text-slate-100">Model</span>
-                <span class="block text-xs text-slate-500">Pick a model, or a free quick pick</span>
+                <span class="block text-xs text-slate-500">Muse Glimmer</span>
               </span>
               <span id="srow-modelpick-val" class="s-status"></span>
               <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
             </button>
           </div>
 
-          <!-- Studio -->
-          <h3 class="s-section-title">Studio</h3>
-          <div class="s-card">
-            <button type="button" class="s-row" onclick="showSettingsPage('studio')">
-              <span class="s-icon" style="background:#6b5f8f"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">Open</span>
-                <span class="block text-xs text-slate-500">Chat · Image Studio · Video Studio</span>
-              </span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-          </div>
-
-          <!-- API Keys -->
-          <h3 class="s-section-title">API Keys</h3>
-          <div class="s-card">
-            <button type="button" class="s-row" onclick="showSettingsPage('key-inferway')">
-              <span class="s-icon" style="background:#c96f4a"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">Inferway</span>
-                <span class="block text-xs text-slate-500">Paid credits · chat</span>
-              </span>
-              <span id="srow-status-inferway" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-nomask')">
-              <span class="s-icon" style="background:#6a8caf"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">NoMask</span>
-                <span class="block text-xs text-slate-500">Image generation &amp; free chat models</span>
-              </span>
-              <span id="srow-status-nomask" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-nvidia')">
-              <span class="s-icon" style="background:#6f9a3d"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">NVIDIA</span>
-                <span class="block text-xs text-slate-500">Image (FLUX) &amp; Video (Cosmos)</span>
-              </span>
-              <span id="srow-status-nvidia" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-gemini')">
-              <span class="s-icon" style="background:#4a7fc9"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">Google Gemini</span>
-                <span class="block text-xs text-slate-500">Free tier chat</span>
-              </span>
-              <span id="srow-status-gemini" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-seek')">
-              <span class="s-icon" style="background:#4e9a6f"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm-8.6-9h17.2M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">100milionseek</span>
-                <span class="block text-xs text-slate-500">Free relay chat</span>
-              </span>
-              <span id="srow-status-seek" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-freemodel')">
-              <span class="s-icon" style="background:#7d6bb3"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-4.5-9 4.5v9l9 4.5 9-4.5v-9zM3 7.5l9 4.5 9-4.5M12 12v9" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">FreeModel</span>
-                <span class="block text-xs text-slate-500">Free plan chat · freemodel.in</span>
-              </span>
-              <span id="srow-status-freemodel" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-bansos')">
-              <span class="s-icon" style="background:#b3563f"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12h.01M12.5 12h.01M16.5 12h.01M21 11.5c0 4.142-4.03 7.5-9 7.5-1.16 0-2.27-.184-3.28-.523L3 20l1.02-3.05A7.06 7.06 0 013 11.5C3 7.358 7.03 4 12 4s9 3.358 9 7.5z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">Bansos</span>
-                <span class="block text-xs text-slate-500">Free relay chat · bansos.gratis</span>
-              </span>
-              <span id="srow-status-bansos" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-groq')">
-              <span class="s-icon" style="background:#a8892f"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 3L4.5 13.5H11L9.5 21 19 10h-6.5L13 3z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">Groq</span>
-                <span class="block text-xs text-slate-500">Free tier chat · very fast</span>
-              </span>
-              <span id="srow-status-groq" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-anymodel')">
-              <span class="s-icon" style="background:#7c5cd6"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.5 4.75L12 12.5 3.5 7.75 12 3zm-7.4 8.1L12 15.25l7.4-4.15M4.6 15.4L12 19.5l7.4-4.1" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">AnyModel</span>
-                <span class="block text-xs text-slate-500">5M free tokens via Telegram · anymodel.org</span>
-              </span>
-              <span id="srow-status-anymodel" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" class="s-row" onclick="showSettingsPage('key-magichour')">
-              <span class="s-icon" style="background:#b3568a"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">Magic Hour</span>
-                <span class="block text-xs text-slate-500">Video generation · text-to-video</span>
-              </span>
-              <span id="srow-status-magichour" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-          </div>
-
-          <!-- Custom API: name any API and paste its key — saved in the browser only -->
-          <h3 class="s-section-title">Custom API</h3>
-          <div class="s-card">
-            <button type="button" class="s-row" onclick="showSettingsPage('key-custom')">
-              <span class="s-icon" style="background:#5f7a61"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H7.5v2.25H5.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">Custom API</span>
-                <span class="block text-xs text-slate-500">Any API — name it, paste its key</span>
-              </span>
-              <span id="srow-status-custom" class="s-status">Not set</span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-          </div>
-
-          <!-- Save / delete all API keys -->
-          <div class="flex items-center gap-2.5 mt-5 px-1">
-            <button type="button" onclick="saveSettings()" class="flex-1 py-3 rounded-full bg-[#d97757] hover:bg-[#c96647] active:bg-[#bd5a3e] text-white font-semibold text-sm transition shadow-md">Save all API keys</button>
-            <button type="button" id="delete-all-keys-btn" onclick="handleDeleteAllKeys()" class="px-5 py-3 rounded-full border border-rose-500/40 text-rose-400 hover:bg-rose-500/10 active:bg-rose-500/15 text-sm font-medium transition whitespace-nowrap">Delete all</button>
-          </div>
-          <p class="text-xs text-slate-500 leading-relaxed mt-3 px-1">Save stores every key above at once — all providers plus your Custom API name &amp; key. Each key also has its own delete (trash) button next to its field.</p>
-
           <!-- Chat -->
           <h3 class="s-section-title">Chat</h3>
           <div class="s-card">
-            <button type="button" class="s-row" onclick="showSettingsPage('chat-model')">
+            <button type="button" class="s-row" onclick="showSettingsPage('modelpick')">
               <span class="s-icon" style="background:#4f7d7a"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.5 4.75L12 12.5 3.5 7.75 12 3zm-7.4 8.1L12 15.25l7.4-4.15M4.6 15.4L12 19.5l7.4-4.1" /></svg></span>
               <span class="flex-1 min-w-0 text-left">
                 <span class="block text-[15px] text-slate-100">Model</span>
-                <span class="block text-xs text-slate-500">Model ID for the active provider</span>
+                <span class="block text-xs text-slate-500">Muse Glimmer · free · no key</span>
               </span>
-              <span id="srow-model-val" class="s-status">claude-fable-5.2</span>
+              <span id="srow-model-val" class="s-status">Muse Glimmer</span>
               <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
             </button>
             <button type="button" class="s-row" onclick="showSettingsPage('chat-prompt')">
@@ -1845,20 +1476,6 @@
                 <span class="block text-[15px] text-slate-100">Temperature &amp; Streaming</span>
                 <span class="block text-xs text-slate-500">Creativity and live token streaming</span>
               </span>
-              <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-          </div>
-
-          <!-- Connection -->
-          <h3 class="s-section-title">Connection</h3>
-          <div class="s-card">
-            <button type="button" class="s-row" onclick="showSettingsPage('connection')">
-              <span class="s-icon" style="background:#707a8c"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" /></svg></span>
-              <span class="flex-1 min-w-0 text-left">
-                <span class="block text-[15px] text-slate-100">API Endpoint / Proxy</span>
-                <span class="block text-xs text-slate-500">Inferway chat only</span>
-              </span>
-              <span id="srow-endpoint-val" class="s-status">api.inferway.ai</span>
               <svg class="s-chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
             </button>
           </div>
@@ -1891,271 +1508,6 @@
             <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-display-name">Your name</label>
             <input id="setting-display-name" type="text" placeholder="Rocky" autocomplete="off" maxlength="40" class="s-field" />
           </div>
-        </div>
-
-        <!-- ============ SUB-PAGE: Inferway key ============ -->
-        <div class="settings-page hidden" id="spage-key-inferway" data-title="Inferway">
-          <h2 class="spage-title">Inferway API Key</h2>
-          <p class="spage-sub">Paid credits · chat</p>
-          <div id="missing-key-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>Inferway API Key</strong> below to start chatting. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-api-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-api-key" type="password" placeholder="inferway_live_..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('inferway')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete Inferway key" aria-label="Delete Inferway API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-inferway" onclick="testProviderKey('inferway')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-inferway" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">Stored locally in your browser's <code class="font-mono">localStorage</code> only — never sent anywhere except your configured endpoint.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: 100milionseek key ============ -->
-        <div class="settings-page hidden" id="spage-key-seek" data-title="100milionseek">
-          <h2 class="spage-title">100milionseek API Key</h2>
-          <p class="spage-sub">Free relay chat</p>
-          <div id="missing-seek-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>100milionseek API Key</strong> (<code class="font-mono">hms-...</code>) below to chat via the free relay. Don't have one? Sign up free with your email at <a href="https://100milionseek.top/signup" target="_blank" rel="noopener noreferrer" class="underline font-medium">100milionseek.top/signup</a>. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-seek-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-seek-key" type="password" placeholder="hms-..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleSeekKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide 100milionseek API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('seek')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete 100milionseek key" aria-label="Delete 100milionseek API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-seek" onclick="testProviderKey('seek')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-seek" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note"><strong class="text-slate-400">Third-party relay — not official DeepSeek.</strong> Free tier: 100M tokens/day, model <code class="font-mono">deepseek-v4.1-flash-free</code>. Use it only for non-sensitive chats. Get a free key by signing up with your email at <a href="https://100milionseek.top/signup" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">100milionseek.top/signup</a>. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: NoMask key ============ -->
-        <div class="settings-page hidden" id="spage-key-nomask" data-title="NoMask">
-          <h2 class="spage-title">NoMask API Key</h2>
-          <p class="spage-sub">Image generation &amp; free chat models</p>
-          <div id="missing-nomask-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>NoMask API Key</strong> below — the free chat models (Solar Mini 4.5 and Mistral Nemo, $0 per 1M tokens) run on your own NoMask key. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-nomask-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-nomask-key" type="password" placeholder="nmk_live_..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleNomaskKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide NoMask API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('nomask')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete NoMask key" aria-label="Delete NoMask API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-nomask" onclick="testProviderKey('nomask')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-nomask" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">Used by the Image tab and by the free NoMask chat models (Solar Mini 4.5 and Mistral Nemo — $0 per 1M tokens), and sent only to <code class="font-mono">api.nomask.ai</code>. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: Gemini key ============ -->
-        <div class="settings-page hidden" id="spage-key-gemini" data-title="Google Gemini">
-          <h2 class="spage-title">Google Gemini API Key</h2>
-          <p class="spage-sub">Free tier chat</p>
-          <div id="missing-gemini-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>Google Gemini API Key</strong> below to chat on Gemini's free tier. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-medium">aistudio.google.com/apikey</a>. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-gemini-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-gemini-key" type="password" placeholder="AIza..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleGeminiKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide Gemini API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('gemini')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete Google Gemini key" aria-label="Delete Google Gemini API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-gemini" onclick="testProviderKey('gemini')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-gemini" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">Gemini Flash models run on Google's <strong class="text-slate-400">free tier</strong> (rate-limited) via <code class="font-mono">generativelanguage.googleapis.com</code>. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">aistudio.google.com/apikey</a>. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: FreeModel key ============ -->
-        <div class="settings-page hidden" id="spage-key-freemodel" data-title="FreeModel">
-          <h2 class="spage-title">FreeModel API Key</h2>
-          <p class="spage-sub">Free plan chat · freemodel.in</p>
-          <div id="missing-freemodel-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>FreeModel API Key</strong> below to chat on FreeModel's free plan (1M tokens/month). Get one free from the <a href="https://freemodel.in" target="_blank" rel="noopener noreferrer" class="underline font-medium">freemodel.in</a> dashboard — create a free account and complete Telegram verification. Note: this is a different service from 100milionseek, so that key will not work here. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-freemodel-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-freemodel-key" type="password" placeholder="FreeModel key..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleFreemodelKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide FreeModel API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('freemodel')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete FreeModel key" aria-label="Delete FreeModel API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-freemodel" onclick="testProviderKey('freemodel')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-freemodel" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">FreeModel's free plan gives <strong class="text-slate-400">1M tokens per month</strong> on 6 free models (GPT-6.2 Astra, GPT-6 Luna, Grok 4.7, Claude Haiku 5.5, GLM-5.3 Flash, DeepSeek V4.1 Flash 1017) via <code class="font-mono">freemodel.in/v1</code>. Get your key from the <a href="https://freemodel.in" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">freemodel.in</a> dashboard — create a free account and complete Telegram verification to activate it. This is a <strong class="text-slate-400">separate service from 100milionseek</strong> — the 100milionseek key does not work here. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: Bansos key ============ -->
-        <div class="settings-page hidden" id="spage-key-bansos" data-title="Bansos">
-          <h2 class="spage-title">Bansos API Key</h2>
-          <p class="spage-sub">Free relay chat · bansos.gratis</p>
-          <div id="missing-bansos-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>Bansos API Key</strong> below to chat via Bansos for free. Bansos is a free third-party relay run by an unknown operator — use it only for non-sensitive chats. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-bansos-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-bansos-key" type="password" placeholder="sk-..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleBansosKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide Bansos API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('bansos')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete Bansos key" aria-label="Delete Bansos API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-bansos" onclick="testProviderKey('bansos')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-bansos" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note"><strong class="text-slate-400">Free third-party relay — run by an unknown operator, not the model makers.</strong> Use it only for non-sensitive chats. It can be busy — if it says the queue is full, wait a moment and retry. Requests go to <code class="font-mono">bansos.gratis/v1</code>. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: Groq key ============ -->
-        <div class="settings-page hidden" id="spage-key-groq" data-title="Groq">
-          <h2 class="spage-title">Groq API Key</h2>
-          <p class="spage-sub">Free tier chat · groq.com</p>
-          <div id="missing-groq-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>Groq API Key</strong> below to chat on Groq's free tier. Get a free key at <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer" class="underline font-medium">console.groq.com</a> — no card needed. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-groq-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-groq-key" type="password" placeholder="gsk_..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleGroqKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide Groq API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('groq')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete Groq key" aria-label="Delete Groq API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-groq" onclick="testProviderKey('groq')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-groq" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">Groq's free tier runs Llama 3.3 70B, GPT-OSS, Qwen3, Kimi K2 and Llama 4 Scout at <code class="font-mono">api.groq.com</code> — very fast, rate-limited. Get a free key at <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">console.groq.com</a> — <strong class="text-slate-400">no card needed</strong>. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: AnyModel key ============ -->
-        <div class="settings-page hidden" id="spage-key-anymodel" data-title="AnyModel">
-          <h2 class="spage-title">AnyModel API Key</h2>
-          <p class="spage-sub">5M free tokens via Telegram · anymodel.org</p>
-          <div id="missing-anymodel-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm leading-relaxed mb-4">
-            Please paste your <strong>AnyModel API Key</strong> below to chat via AnyModel. Create a free account at <a href="https://anymodel.org" target="_blank" rel="noopener noreferrer" class="underline font-medium">anymodel.org</a> and link Telegram to get <strong>5,000,000 free tokens</strong>. It is saved only in your browser's <code class="font-mono">localStorage</code>.
-          </div>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-anymodel-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-anymodel-key" type="password" placeholder="sk-..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleAnymodelKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide AnyModel API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('anymodel')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete AnyModel key" aria-label="Delete AnyModel API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-anymodel" onclick="testProviderKey('anymodel')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-anymodel" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">AnyModel gives <strong class="text-slate-400">5,000,000 free tokens</strong> when you link Telegram in the <a href="https://anymodel.org" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">anymodel.org</a> dashboard; after that it is pay-per-token from one balance. The <strong class="text-slate-400">Free Models Auto Router (am/free)</strong> costs $0. Flagship models use your balance much faster — Claude Fable 5.2 has a <strong class="text-slate-400">x16 multiplier</strong>. Requests go to <code class="font-mono">anymodel.org/v1</code>. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: NVIDIA key ============ -->
-        <div class="settings-page hidden" id="spage-key-nvidia" data-title="NVIDIA">
-          <h2 class="spage-title">NVIDIA API Key</h2>
-          <p class="spage-sub">Image (FLUX) &amp; Video (Cosmos) generation</p>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-nvidia-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-nvidia-key" type="password" placeholder="nvapi-..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleNvidiaKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide NVIDIA API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('nvidia')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete NVIDIA key" aria-label="Delete NVIDIA API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-nvidia" onclick="testProviderKey('nvidia')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-nvidia" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">Used by the Image tab (FLUX) and the Video tab (Cosmos) when the NVIDIA provider is selected, and sent only to <code class="font-mono">ai.api.nvidia.com</code>. Get a free key at build.nvidia.com. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: Magic Hour key ============ -->
-        <div class="settings-page hidden" id="spage-key-magichour" data-title="Magic Hour">
-          <h2 class="spage-title">Magic Hour API Key</h2>
-          <p class="spage-sub">Video generation · text-to-video</p>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-magichour-key">API Key</label>
-            <div class="relative flex items-center">
-              <input id="setting-magichour-key" type="password" placeholder="Magic Hour API key..." autocomplete="off" class="s-field font-mono pr-24" />
-              <button type="button" onclick="toggleMagichourKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide Magic Hour API Key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              </button>
-              <button type="button" onclick="deleteApiKey('magichour')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete Magic Hour key" aria-label="Delete Magic Hour API key">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-              </button>
-            </div>
-            <div class="flex items-center gap-3 mt-4">
-              <button type="button" id="test-btn-magichour" onclick="testProviderKey('magichour')" class="px-4 py-2.5 rounded-xl bg-[#2c2c2c] hover:bg-[#383838] border border-[#3a3a3a] text-slate-100 text-sm font-medium transition disabled:opacity-50">Test key</button>
-              <span id="test-result-magichour" class="text-sm leading-snug"></span>
-            </div>
-          </div>
-          <p class="s-note">Used only by the Video tab when the Magic Hour provider is selected, and sent only to <code class="font-mono">api.magichour.ai</code>. Video jobs use your Magic Hour <strong class="text-slate-400">credits</strong> and take a few minutes each. Get a key from your Magic Hour dashboard at <a href="https://magichour.ai" target="_blank" rel="noopener noreferrer" class="text-accent-cyan underline">magichour.ai</a>. Stored locally in your browser only — never hardcoded, never shared.</p>
-        </div>
-
-        <!-- ============ SUB-PAGE: Model ============ -->
-        <div class="settings-page hidden" id="spage-chat-model" data-title="Model">
-          <h2 class="spage-title">Model ID <span id="setting-model-provider" class="text-base font-normal text-slate-500"></span></h2>
-          <p class="spage-sub">The model used for the active chat provider.</p>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-model">Model ID</label>
-            <input id="setting-model" type="text" placeholder="anthropic/claude-fable-5.2" class="s-field font-mono" />
-          </div>
-          <p class="s-note">You can also switch models anytime from the model pill in the typing bar.</p>
         </div>
 
         <!-- ============ SUB-PAGE: System Prompt ============ -->
@@ -2193,18 +1545,6 @@
             </div>
           </div>
         </div>
-
-        <!-- ============ SUB-PAGE: Connection ============ -->
-        <div class="settings-page hidden" id="spage-connection" data-title="Endpoint / Proxy">
-          <h2 class="spage-title">API Endpoint / Proxy URL</h2>
-          <p class="spage-sub">Inferway chat only</p>
-          <div class="s-card p-4">
-            <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-endpoint">Endpoint URL</label>
-            <input id="setting-endpoint" type="url" placeholder="https://api.inferway.ai/v1/chat/completions" class="s-field font-mono" />
-          </div>
-          <p class="s-note">Inferway chat requests go to this URL. Paste your own backend proxy URL here to route them through your own server instead.</p>
-        </div>
-
 
         <!-- ============ SUB-PAGE: Accent colour ============ -->
         <div class="settings-page hidden" id="spage-accent" data-title="Accent Colour">
@@ -2246,21 +1586,13 @@
         <!-- ============ SUB-PAGE: Chat provider ============ -->
         <div class="settings-page hidden" id="spage-provider" data-title="Chat Provider">
           <h2 class="spage-title">Chat Provider</h2>
-          <p class="spage-sub">Where your chat replies come from.</p>
+          <p class="spage-sub">Muse Glimmer — free, no API key needed.</p>
           <div class="s-card">
             <!-- The native select stays in the DOM (hidden) as the value store
                  for the existing JS; the visible picker is the simple row
                  list below. -->
             <select id="provider-select" onchange="handleProviderChange()" class="hidden" title="Chat provider" tabindex="-1" aria-hidden="true">
                           <option value="puter">Muse Glimmer · FREE · no key</option>
-                          <option value="seek">100milionseek · FREE</option>
-                          <option value="freemodel">FreeModel · FREE</option>
-                          <option value="bansos">Bansos · FREE</option>
-                          <option value="groq">Groq · FREE</option>
-                          <option value="anymodel">AnyModel · 5M free tokens</option>
-                          <option value="nomask">NoMask · FREE models</option>
-                          <option value="gemini">Google Gemini · FREE tier</option>
-                          <option value="inferway">Inferway · paid credits</option>
                         </select>
             <div id="provider-select-wrap">
                           <div id="provider-options" class="s-opt-list"></div>
@@ -2271,20 +1603,16 @@
         <!-- ============ SUB-PAGE: Model picker ============ -->
         <div class="settings-page hidden" id="spage-modelpick" data-title="Model">
           <h2 class="spage-title">Model</h2>
-          <p class="spage-sub">Pick a model for the active provider.</p>
+          <p class="spage-sub">Muse Glimmer — free, no API key needed.</p>
           <div class="s-card">
             <select id="model-select" onchange="handleModelDropdownChange()" class="hidden" tabindex="-1" aria-hidden="true">
-                          <option value="anthropic/claude-fable-5.2">anthropic/claude-fable-5.2</option>
-                          <option value="anthropic/claude-opus-5.5">anthropic/claude-opus-5.5</option>
-                          <option value="openai/gpt-6.2-astra">openai/gpt-6.2-astra</option>
-                          <option value="inferway/qwen3.8-27b-uncensored">inferway/qwen3.8-27b-uncensored</option>
-                          <option value="__custom__">Custom Model...</option>
-                        </select>
+                          <option value="meta/muse-glimmer-30b">Muse Glimmer · FREE · no key</option>
+                                    </select>
             <div id="model-select-wrap">
                           <div id="model-options" class="s-opt-list"></div>
                         </div>
           </div>
-          <h3 class="s-section-title">Free models — quick picks</h3>
+          <h3 class="s-section-title">Free model</h3>
           <div class="s-card">
             <div id="free-models-bar">
                           <div class="s-opt-list">
@@ -2293,69 +1621,8 @@
                               <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
                               <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
                             </button>
-                            <button id="chip-seek" onclick="pickFreeModel('seek')" class="s-opt-row">
-                              <span class="s-opt-label">DeepSeek V4.1 Flash <span class="s-opt-sub">· 100milionseek</span></span>
-                              <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
-                              <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                            </button>
-                            <button id="chip-nomask-solar" onclick="pickFreeModel('nomask', 'solar-mini-4-5')" class="s-opt-row">
-                              <span class="s-opt-label">Solar Mini 4.5 <span class="s-opt-sub">· NoMask</span></span>
-                              <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
-                              <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                            </button>
-                            <button id="chip-nomask-nemo" onclick="pickFreeModel('nomask', 'mistral-nemo')" class="s-opt-row">
-                              <span class="s-opt-label">Mistral Nemo <span class="s-opt-sub">· NoMask</span></span>
-                              <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
-                              <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                            </button>
-                            <button id="chip-gemini" onclick="pickFreeModel('gemini', 'gemini-2.5-flash')" class="s-opt-row">
-                              <span class="s-opt-label">Gemini 2.5 Flash <span class="s-opt-sub">· Google</span></span>
-                              <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
-                              <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                            </button>
-                            <button id="chip-anymodel" onclick="pickFreeModel('anymodel', 'am/free')" class="s-opt-row">
-                              <span class="s-opt-label">Free Models Auto Router <span class="s-opt-sub">· AnyModel</span></span>
-                              <span class="px-1.5 py-px rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-bold tracking-wide shrink-0">FREE</span>
-                              <span class="s-opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                            </button>
                           </div>
                         </div>
-          </div>
-        </div>
-
-        <!-- ============ SUB-PAGE: Studio ============ -->
-        <div class="settings-page hidden" id="spage-studio" data-title="Studio">
-          <h2 class="spage-title">Studio</h2>
-          <p class="spage-sub">Switch between Chat, Image Studio and Video Studio — tapping one opens it right away.</p>
-          <div class="s-card p-4">
-            <div class="flex items-center gap-2 flex-wrap">
-                          <button id="tab-btn-chat" onclick="switchTab('chat'); closeSettingsModal()" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-elevated text-white border border-obsidian-border transition">Chat</button>
-                          <button id="tab-btn-image" onclick="switchTab('image'); closeSettingsModal()" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-400 hover:text-white border border-transparent transition">Image</button>
-                          <button id="tab-btn-video" onclick="switchTab('video'); closeSettingsModal()" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-400 hover:text-white border border-transparent transition">Video</button>
-                        </div>
-          </div>
-        </div>
-
-        <!-- ============ SUB-PAGE: Custom API ============ -->
-        <div class="settings-page hidden" id="spage-key-custom" data-title="Custom API">
-          <h2 class="spage-title">Custom API</h2>
-          <p class="spage-sub">Name any API and paste its key — saved in your browser only.</p>
-          <div class="s-card p-4">
-            
-                      <label class="block text-xs font-medium text-slate-400 mb-2" for="setting-custom-name">API Name</label>
-                      <input id="setting-custom-name" type="text" placeholder="API name" autocomplete="off" maxlength="60" class="s-input" />
-                      <label class="block text-xs font-medium text-slate-400 mb-2 mt-4" for="setting-custom-key">API Key</label>
-                      <div class="relative flex items-center">
-                        <input id="setting-custom-key" type="password" placeholder="Paste API key" autocomplete="off" class="s-input font-mono pr-24" />
-                        <button type="button" onclick="toggleCustomKeyVisibility()" class="absolute right-2 p-2 text-slate-400 hover:text-accent-cyan transition" title="Show/Hide Custom API Key">
-                          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                        </button>
-                        <button type="button" onclick="deleteApiKey('custom')" class="absolute right-12 p-2 text-slate-400 hover:text-rose-400 transition" title="Delete Custom API key" aria-label="Delete Custom API API key">
-                          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                        </button>
-                      </div>
-                      <p class="text-xs text-slate-500 leading-relaxed mt-3">Type the name of any API and paste its key. Saved only in your browser's <code class="font-mono">localStorage</code> — never hardcoded, never shared.</p>
-
           </div>
         </div>
 
@@ -2380,85 +1647,11 @@
 
   <script>
     /* =========================================================================
-       AI Studio — Inferway Chat Application
-       Self-contained state management, SSE streaming, & Markdown renderer
+       AI Studio — Muse Glimmer Chat Application
+       Muse Glimmer only (via Puter.js, free, no API key).
+       Self-contained state management, streaming, & Markdown renderer
        ========================================================================= */
 
-    const DEFAULT_ENDPOINT = 'https://api.inferway.ai/v1/chat/completions';
-    const NOMASK_IMAGE_ENDPOINT = 'https://api.nomask.ai/v1/images/generations';
-    const DEFAULT_MODEL = 'anthropic/claude-fable-5.2';
-    // 100milionseek — free third-party relay (not official DeepSeek), OpenAI-compatible
-    const SEEK_ENDPOINT = 'https://100milionseek.top/v1/chat/completions';
-    const SEEK_MODEL = 'deepseek-v4.1-flash-free';
-    // NoMask chat — Solar Mini 4.5 and Mistral Nemo are $0 per 1M tokens on the user's own NoMask key
-    const NOMASK_CHAT_ENDPOINT = 'https://api.nomask.ai/v1/chat/completions';
-    const NOMASK_FREE_MODELS = ['solar-mini-4-5', 'mistral-nemo'];
-    const DEFAULT_NOMASK_CHAT_MODEL = 'solar-mini-4-5';
-    // Google Gemini — free tier via the OpenAI-compatible endpoint on generativelanguage.googleapis.com
-    // (gemini-2.0-flash and gemini-1.5-flash were retired by Google and now error out,
-    // so only current free-tier models are offered.)
-    const GEMINI_CHAT_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
-    const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
-    const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
-    // FreeModel (freemodel.in) — OpenAI-compatible; free plan gives 1M tokens/month
-    // on 6 free models. Separate service from 100milionseek — needs its own key.
-    const FREEMODEL_CHAT_ENDPOINT = 'https://freemodel.in/v1/chat/completions';
-    const FREEMODEL_MODELS = [
-      { id: 'gpt-6.2-astra', label: 'GPT-6.2 Astra' },
-      { id: 'gpt-6-luna', label: 'GPT-6 Luna' },
-      { id: 'grok-4.7', label: 'Grok 4.7' },
-      { id: 'claude-haiku-5.5', label: 'Claude Haiku 5.5' },
-      { id: 'glm-5.3-flash', label: 'GLM-5.3 Flash' },
-      { id: 'deepseek-v4.1-flash-1017', label: 'DeepSeek V4.1 Flash 1017' },
-    ];
-    const FREEMODEL_MODEL_IDS = FREEMODEL_MODELS.map(m => m.id);
-    const DEFAULT_FREEMODEL_MODEL = 'gpt-6.2-astra';
-    // Bansos (bansos.gratis) — OpenAI-compatible free third-party relay run by an
-    // unknown operator (not the model makers). Needs its own key from the user.
-    const BANSOS_CHAT_ENDPOINT = 'https://bansos.gratis/v1/chat/completions';
-    const BANSOS_MODELS = [
-      { id: 'claude-fable-5.2', label: 'Claude Fable 5.2' },
-      { id: 'claude-opus-5.5', label: 'Claude Opus 5.5' },
-      { id: 'deepseek-v4.1-flash-1017', label: 'DeepSeek V4.1 Flash 1017' },
-      { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon' },
-      { id: 'glm-5.4', label: 'GLM 5.4' },
-      { id: 'gpt-6.2-astra', label: 'GPT-6.2 Astra' },
-      { id: 'gpt-6.2-sol', label: 'GPT-6.2 Sol' },
-      { id: 'kimi-k3.1-pro', label: 'Kimi K3.1 Pro' },
-      { id: 'qwen4-max', label: 'Qwen4 Max' },
-    ];
-    const BANSOS_MODEL_IDS = BANSOS_MODELS.map(m => m.id);
-    const DEFAULT_BANSOS_MODEL = 'claude-fable-5.2';
-    // Groq (api.groq.com) — OpenAI-compatible; free tier (rate-limited) with the
-    // user's own key from console.groq.com (no card needed).
-    const GROQ_CHAT_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
-    const GROQ_MODELS = [
-      { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B Versatile' },
-      { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B Instant' },
-      { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B' },
-      { id: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B' },
-      { id: 'qwen/qwen3-32b', label: 'Qwen3 32B' },
-      { id: 'moonshotai/kimi-k2-instruct', label: 'Kimi K2 Instruct' },
-      { id: 'meta-llama/llama-4-scout-17b-16e-instruct', label: 'Llama 4 Scout 17B' },
-    ];
-    const GROQ_MODEL_IDS = GROQ_MODELS.map(m => m.id);
-    const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
-    // AnyModel (anymodel.org) — OpenAI-compatible; linking Telegram grants
-    // 5,000,000 free tokens, then pay-per-token from one balance (billed as
-    // request tokens x model multiplier — flagships like Fable are x16).
-    const ANYMODEL_CHAT_ENDPOINT = 'https://anymodel.org/v1/chat/completions';
-    const ANYMODEL_MODELS = [
-      { id: 'am/free', label: 'Free Models Auto Router' },
-      { id: 'cx/gpt-6-luna', label: 'GPT-6 Luna' },
-      { id: 'amp/claude-haiku-5-5', label: 'Claude Haiku 5.5' },
-      { id: 'ag/gemini-3.1-flash-lite-preview', label: 'Gemini 3.1 Flash-Lite' },
-      { id: 'ds/deepseek-v4-flash-vision', label: 'DeepSeek V4 Flash Vision' },
-      { id: 'amp/claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
-      { id: 'cx/gpt-6.2-astra', label: 'GPT-6.2 Astra' },
-      { id: 'amp/claude-fable-5-2', label: 'Claude Fable 5.2 (x16 balance)' },
-    ];
-    const ANYMODEL_MODEL_IDS = ANYMODEL_MODELS.map(m => m.id);
-    const DEFAULT_ANYMODEL_MODEL = 'am/free';
     // Puter (puter.com) — Muse Glimmer via Puter.js, FREE with no API key.
     // User-pays model: each visitor's own free Puter account covers usage;
     // Puter may ask the visitor to sign in (free) on first use.
@@ -2467,21 +1660,7 @@
     ];
     const PUTER_MODEL_IDS = PUTER_MODELS.map(m => m.id);
     const DEFAULT_PUTER_MODEL = 'meta/muse-glimmer-30b';
-    // NoMask image generation requires an explicit model ID; Recraft is the cheapest per image
-    const DEFAULT_NOMASK_IMAGE_MODEL = 'recraft-v4-1-flash-v2';
-    // NVIDIA hosted image models (NVCF genai endpoints — the model id goes in the URL path)
-    const NVIDIA_IMAGE_BASE = 'https://ai.api.nvidia.com/v1/genai/';
-    // NVIDIA Cosmos video models live on the same genai base (model id in the URL path)
-    const NVIDIA_VIDEO_BASE = 'https://ai.api.nvidia.com/v1/genai/';
-    // Magic Hour text-to-video: create a job, then poll the video project until complete
-    const MAGICHOUR_CREATE_ENDPOINT = 'https://api.magichour.ai/v1/text-to-video';
-    const MAGICHOUR_PROJECT_ENDPOINT = 'https://api.magichour.ai/v1/video-projects/';
-    const PRESET_MODELS = [
-      'anthropic/claude-fable-5.2',
-      'anthropic/claude-opus-5.5',
-      'openai/gpt-6.2-astra',
-      'inferway/qwen3.8-27b-uncensored'
-    ];
+    const DEFAULT_MODEL = DEFAULT_PUTER_MODEL;
 
     const STORAGE_KEYS = {
       SETTINGS: 'ai_studio_inferway_settings_v1',
@@ -2494,41 +1673,14 @@
       displayName: 'Rocky',
       accentColor: 'orange',
       chatFontSize: 'medium',
-      apiKey: '',
-      seekApiKey: '',
-      nomaskApiKey: '',
-      nvidiaApiKey: '',
-      geminiApiKey: '',
-      freemodelApiKey: '',
-      bansosApiKey: '',
-      groqApiKey: '',
-      anymodelApiKey: '',
-      magichourApiKey: '',
-      customApiName: '',
-      customApiKey: '',
-      videoProvider: 'nvidia',
-      nomaskChatModel: DEFAULT_NOMASK_CHAT_MODEL,
-      geminiModel: DEFAULT_GEMINI_MODEL,
-      freemodelModel: DEFAULT_FREEMODEL_MODEL,
-      bansosModel: DEFAULT_BANSOS_MODEL,
-      groqModel: DEFAULT_GROQ_MODEL,
-      anymodelModel: DEFAULT_ANYMODEL_MODEL,
       puterModel: DEFAULT_PUTER_MODEL,
-      chatProvider: 'inferway',
-      imageProvider: 'nomask',
-      endpoint: DEFAULT_ENDPOINT,
-      model: DEFAULT_MODEL,
+      chatProvider: 'puter',
       systemPrompt: 'You are a helpful, smart AI assistant.',
       temperature: 0.7,
       stream: true,
     };
 
     let chats = [];
-    let imageGallery = [];
-    let isGeneratingImage = false;
-    let videoGallery = [];
-    let isGeneratingVideo = false;
-    let vidImageDataUrl = '';
     let activeTab = 'chat';
     let activeChatId = null;
     let isGenerating = false;
@@ -2553,53 +1705,12 @@
     const appScreenEl = document.getElementById('app-screen');
     let settingsCloseTimer = null; // pending hide after the settings slide-out
     let sidebarBackdropTimer = null; // pending hide after the sidebar backdrop fade-out
-    const missingKeyBannerEl = document.getElementById('missing-key-banner');
-    const imageViewEl = document.getElementById('image-view');
     const chatComposerEl = document.getElementById('chat-composer');
     const composerBoxEl = document.getElementById('composer-box');
-    const imgPromptEl = document.getElementById('img-prompt');
-    const imgSizeEl = document.getElementById('img-size');
-    const imgModelEl = document.getElementById('img-model');
-    const imgGenerateBtnEl = document.getElementById('img-generate-btn');
-    const imgGalleryEl = document.getElementById('img-gallery');
-    const imgEmptyEl = document.getElementById('img-empty');
-    const imgErrorEl = document.getElementById('img-error');
-    const imgErrorTextEl = document.getElementById('img-error-text');
-    const imgKeyNeededEl = document.getElementById('img-key-needed');
-    const imgKeyNeededTitleEl = document.getElementById('img-key-needed-title');
-    const imgKeyNeededTextEl = document.getElementById('img-key-needed-text');
     const providerSelectEl = document.getElementById('provider-select');
     const providerSelectWrapEl = document.getElementById('provider-select-wrap');
     const modelSelectWrapEl = document.getElementById('model-select-wrap');
-    const seekRelayNoteEl = document.getElementById('seek-relay-note');
-    const imgProviderEl = document.getElementById('img-provider');
-    const imgNvidiaModelEl = document.getElementById('img-nvidia-model');
-    const missingSeekBannerEl = document.getElementById('missing-seek-banner');
-    const missingNomaskBannerEl = document.getElementById('missing-nomask-banner');
-    const missingGeminiBannerEl = document.getElementById('missing-gemini-banner');
-    const missingFreemodelBannerEl = document.getElementById('missing-freemodel-banner');
-    const missingBansosBannerEl = document.getElementById('missing-bansos-banner');
-    const missingGroqBannerEl = document.getElementById('missing-groq-banner');
-    const missingAnymodelBannerEl = document.getElementById('missing-anymodel-banner');
-    const bansosRelayNoteEl = document.getElementById('bansos-relay-note');
     const freeModelsBarEl = document.getElementById('free-models-bar');
-    const videoViewEl = document.getElementById('video-view');
-    const vidPromptEl = document.getElementById('vid-prompt');
-    const vidProviderEl = document.getElementById('vid-provider');
-    const vidNvidiaModelEl = document.getElementById('vid-nvidia-model');
-    const vidResolutionEl = document.getElementById('vid-resolution');
-    const vidDurationEl = document.getElementById('vid-duration');
-    const vidGenerateBtnEl = document.getElementById('vid-generate-btn');
-    const vidGalleryEl = document.getElementById('vid-gallery');
-    const vidEmptyEl = document.getElementById('vid-empty');
-    const vidErrorEl = document.getElementById('vid-error');
-    const vidErrorTextEl = document.getElementById('vid-error-text');
-    const vidKeyNeededEl = document.getElementById('vid-key-needed');
-    const vidKeyNeededTitleEl = document.getElementById('vid-key-needed-title');
-    const vidKeyNeededTextEl = document.getElementById('vid-key-needed-text');
-    const vidImageInputEl = document.getElementById('vid-image-input');
-    const vidImagePreviewWrapEl = document.getElementById('vid-image-preview-wrap');
-    const vidImagePreviewEl = document.getElementById('vid-image-preview');
 
     // Initialize App on Load
     window.addEventListener('DOMContentLoaded', () => {
@@ -2608,21 +1719,11 @@
       syncModelUI();
       renderChatHistory();
       renderActiveChat();
-      updateImageKeyNotice();
-      applyImageProviderUI();
-      renderImageGallery();
-      applyVideoProviderUI();
-      renderVideoGallery();
       setupComposerEvents();
-      setupImageEvents();
-      setupVideoEvents();
       updateGreeting();
       updateBottomNav();
       // Keep the Settings list row values live while typing in any field
-      ['setting-display-name', 'setting-api-key', 'setting-seek-key', 'setting-nomask-key',
-       'setting-nvidia-key', 'setting-gemini-key', 'setting-freemodel-key', 'setting-bansos-key',
-       'setting-groq-key', 'setting-anymodel-key', 'setting-magichour-key', 'setting-endpoint', 'setting-model']
-        .forEach(id => {
+      ['setting-display-name'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.addEventListener('input', refreshSettingsStatuses);
         });
@@ -2694,28 +1795,9 @@
         if (savedSettings) {
           settings = { ...settings, ...JSON.parse(savedSettings) };
         }
-        // Migrate retired Gemini models (2.0-flash / 1.5-flash) to the current default
-        if (!GEMINI_MODELS.includes(settings.geminiModel)) {
-          settings.geminiModel = DEFAULT_GEMINI_MODEL;
-        }
-        if (!NOMASK_FREE_MODELS.includes(settings.nomaskChatModel)) {
-          settings.nomaskChatModel = DEFAULT_NOMASK_CHAT_MODEL;
-        }
-        if (!FREEMODEL_MODEL_IDS.includes(settings.freemodelModel)) {
-          settings.freemodelModel = DEFAULT_FREEMODEL_MODEL;
-        }
-        if (!BANSOS_MODEL_IDS.includes(settings.bansosModel)) {
-          settings.bansosModel = DEFAULT_BANSOS_MODEL;
-        }
-        if (!GROQ_MODEL_IDS.includes(settings.groqModel)) {
-          settings.groqModel = DEFAULT_GROQ_MODEL;
-        }
-        if (!ANYMODEL_MODEL_IDS.includes(settings.anymodelModel)) {
-          settings.anymodelModel = DEFAULT_ANYMODEL_MODEL;
-        }
-        if (!PUTER_MODEL_IDS.includes(settings.puterModel)) {
-          settings.puterModel = DEFAULT_PUTER_MODEL;
-        }
+        // Muse Glimmer only: ignore any saved provider/model from before.
+        settings.chatProvider = 'puter';
+        settings.puterModel = DEFAULT_PUTER_MODEL;
         if (!settings.displayName || !String(settings.displayName).trim()) {
           settings.displayName = 'Rocky';
         }
@@ -2810,66 +1892,28 @@
     }
 
     function getShortModelName(modelId) {
-      if (!modelId) return 'claude-fable-5.2';
-      const parts = modelId.split('/');
-      return parts[parts.length - 1] || modelId;
+      if (!modelId || modelId === DEFAULT_PUTER_MODEL) return 'Muse Glimmer';
+      const parts = String(modelId).split('/');
+      return parts[parts.length - 1] || 'Muse Glimmer';
     }
 
+    // Muse Glimmer only — always Puter, whatever was saved before.
     function getActiveProvider() {
-      return ['puter', 'seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(settings.chatProvider) ? settings.chatProvider : 'inferway';
+      return 'puter';
     }
 
     function getActiveChatModel() {
-      const p = getActiveProvider();
-      if (p === 'seek') return SEEK_MODEL;
-      if (p === 'nomask') return settings.nomaskChatModel || DEFAULT_NOMASK_CHAT_MODEL;
-      if (p === 'gemini') return settings.geminiModel || DEFAULT_GEMINI_MODEL;
-      if (p === 'freemodel') return settings.freemodelModel || DEFAULT_FREEMODEL_MODEL;
-      if (p === 'bansos') return settings.bansosModel || DEFAULT_BANSOS_MODEL;
-      if (p === 'groq') return settings.groqModel || DEFAULT_GROQ_MODEL;
-      if (p === 'anymodel') return settings.anymodelModel || DEFAULT_ANYMODEL_MODEL;
-      if (p === 'puter') return settings.puterModel || DEFAULT_PUTER_MODEL;
-      return settings.model || DEFAULT_MODEL;
+      return DEFAULT_PUTER_MODEL;
     }
 
     function getActiveProviderKey() {
-      const p = getActiveProvider();
-      if (p === 'seek') return settings.seekApiKey;
-      if (p === 'nomask') return settings.nomaskApiKey;
-      if (p === 'gemini') return settings.geminiApiKey;
-      if (p === 'freemodel') return settings.freemodelApiKey;
-      if (p === 'bansos') return settings.bansosApiKey;
-      if (p === 'groq') return settings.groqApiKey;
-      if (p === 'anymodel') return settings.anymodelApiKey;
-      if (p === 'puter') return 'no-key-needed'; // Puter needs no API key
-      return settings.apiKey;
+      return 'no-key-needed'; // Muse Glimmer via Puter needs no API key
     }
 
     function buildModelOptions() {
-      const p = getActiveProvider();
-      let options;
-      if (p === 'nomask') {
-        options = NOMASK_FREE_MODELS.map(m => `<option value="${m}">${m} · FREE ($0)</option>`);
-      } else if (p === 'gemini') {
-        options = GEMINI_MODELS.map(m => `<option value="${m}">${m} · FREE tier</option>`);
-      } else if (p === 'freemodel') {
-        options = FREEMODEL_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE</option>`);
-      } else if (p === 'bansos') {
-        options = BANSOS_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE</option>`);
-      } else if (p === 'groq') {
-        options = GROQ_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE</option>`);
-      } else if (p === 'anymodel') {
-        options = ANYMODEL_MODELS.map(m => `<option value="${m.id}">${m.label}${m.id === 'am/free' ? ' · FREE' : ''}</option>`);
-      } else if (p === 'puter') {
-        options = PUTER_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE · no key</option>`);
-      } else {
-        options = PRESET_MODELS.map(m => `<option value="${m}">${m}</option>`);
-      }
-      if (p !== 'puter') options.push('<option value="__custom__">Custom Model...</option>');
-      modelSelectEl.innerHTML = options.join('');
-      const known = p === 'nomask' ? NOMASK_FREE_MODELS : p === 'gemini' ? GEMINI_MODELS : p === 'freemodel' ? FREEMODEL_MODEL_IDS : p === 'bansos' ? BANSOS_MODEL_IDS : p === 'groq' ? GROQ_MODEL_IDS : p === 'anymodel' ? ANYMODEL_MODEL_IDS : p === 'puter' ? PUTER_MODEL_IDS : PRESET_MODELS;
-      const current = getActiveChatModel();
-      modelSelectEl.value = known.includes(current) ? current : '__custom__';
+      if (!modelSelectEl) return;
+      modelSelectEl.innerHTML = PUTER_MODELS.map(m => `<option value="${m.id}">${m.label} · FREE · no key</option>`).join('');
+      modelSelectEl.value = DEFAULT_PUTER_MODEL;
     }
 
     /* Option cards for the model picker popup and the studio composers:
@@ -2934,58 +1978,18 @@
       handleModelDropdownChange();
     }
 
-    /* Studio option cards (Image / Video composers): the same big rounded
-       cards, laid out in wrapping rows. Each studio's hidden native select
-       stays as the value store — tapping a card sets the select value and
-       runs the exact same handler the dropdown used, so generation reads
-       the same values as before. */
-    function renderSelectCards(wrapId, selectEl, pickFn) {
-      const wrap = document.getElementById(wrapId);
-      if (!wrap || !selectEl) return;
-      const current = selectEl.value;
-      wrap.innerHTML = Array.from(selectEl.options).map(opt => `
-        <button type="button" onclick="${pickFn}('${opt.value}')" class="opt-card${opt.value === current ? ' is-selected' : ''}">
-          <span class="opt-label">${optCardLabelHtml(opt.textContent)}</span>
-          ${OPT_CHECK_HTML}
-        </button>
-      `).join('');
-    }
-
-    function renderImgProviderCards() { renderSelectCards('img-provider-options', imgProviderEl, 'pickImgProviderCard'); }
-    function renderImgSizeCards() { renderSelectCards('img-size-options', imgSizeEl, 'pickImgSizeCard'); }
-    function renderImgNvidiaModelCards() { renderSelectCards('img-nvidia-model-options', imgNvidiaModelEl, 'pickImgNvidiaModelCard'); }
-    function renderVidProviderCards() { renderSelectCards('vid-provider-options', vidProviderEl, 'pickVidProviderCard'); }
-    function renderVidModelCards() { renderSelectCards('vid-nvidia-model-options', vidNvidiaModelEl, 'pickVidModelCard'); }
-    function renderVidResolutionCards() { renderSelectCards('vid-resolution-options', vidResolutionEl, 'pickVidResolutionCard'); }
-    function renderVidDurationCards() { renderSelectCards('vid-duration-options', vidDurationEl, 'pickVidDurationCard'); }
-
-    function pickImgProviderCard(value) { imgProviderEl.value = value; handleImageProviderChange(); }
-    function pickImgSizeCard(value) { imgSizeEl.value = value; renderImgSizeCards(); }
-    function pickImgNvidiaModelCard(value) { imgNvidiaModelEl.value = value; renderImgNvidiaModelCards(); }
-    function pickVidProviderCard(value) { vidProviderEl.value = value; handleVideoProviderChange(); }
-    function pickVidModelCard(value) { vidNvidiaModelEl.value = value; renderVidModelCards(); }
-    function pickVidResolutionCard(value) { vidResolutionEl.value = value; renderVidResolutionCards(); }
-    function pickVidDurationCard(value) { vidDurationEl.value = value; renderVidDurationCards(); }
-
     function syncModelUI() {
-      providerSelectEl.value = getActiveProvider();
+      settings.chatProvider = 'puter';
+      settings.puterModel = DEFAULT_PUTER_MODEL;
+      if (providerSelectEl) providerSelectEl.value = 'puter';
       updateHeaderControls();
       buildModelOptions();
       renderProviderCards();
       renderModelCards();
-
-      const currentModel = getActiveChatModel();
-      const shortName = getShortModelName(currentModel);
-      sidebarModelBadgeEl.textContent = shortName;
-
-      // Update API key status dot for the active chat provider
-      const activeKey = getActiveProviderKey();
-      if (activeKey && activeKey.trim().length > 0) {
+      if (sidebarModelBadgeEl) sidebarModelBadgeEl.textContent = 'Muse Glimmer';
+      if (apiKeyIndicatorEl) {
         apiKeyIndicatorEl.className = 'w-2 h-2 rounded-full bg-accent-emerald shrink-0';
-        apiKeyIndicatorEl.title = 'API Key Configured';
-      } else {
-        apiKeyIndicatorEl.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-        apiKeyIndicatorEl.title = 'API Key Not Set';
+        apiKeyIndicatorEl.title = 'Muse Glimmer ready';
       }
       updateFreeChips();
       updateModelPill();
@@ -2994,86 +1998,38 @@
     const FREE_CHIP_BASE = 's-opt-row';
 
     function updateFreeChips() {
-      const p = getActiveProvider();
-      const m = getActiveChatModel();
-      const states = {
-        'chip-seek': p === 'seek',
-        'chip-nomask-solar': p === 'nomask' && m === 'solar-mini-4-5',
-        'chip-nomask-nemo': p === 'nomask' && m === 'mistral-nemo',
-        'chip-gemini': p === 'gemini',
-        'chip-anymodel': p === 'anymodel' && m === 'am/free',
-        'chip-puter': p === 'puter',
-      };
-      Object.keys(states).forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.className = FREE_CHIP_BASE + (states[id] ? ' is-selected' : '');
-      });
+      const el = document.getElementById('chip-puter');
+      if (el) el.className = FREE_CHIP_BASE + ' is-selected';
     }
 
     function pickFreeModel(provider, model) {
-      settings.chatProvider = provider;
-      if (provider === 'nomask' && model) settings.nomaskChatModel = model;
-      if (provider === 'gemini' && model) settings.geminiModel = model;
-      if (provider === 'anymodel' && model) settings.anymodelModel = model;
-      if (provider === 'puter' && model) settings.puterModel = model;
+      settings.chatProvider = 'puter';
+      settings.puterModel = DEFAULT_PUTER_MODEL;
       persistSettings();
       syncModelUI();
-      showToast('Free model: ' + getShortModelName(getActiveChatModel()));
+      showToast('Muse Glimmer · FREE · no key');
       chatInputEl.focus();
     }
 
     function updateHeaderControls() {
-      // Provider / model / free-model controls live in Settings now, so they
-      // are never hidden here — only the main-screen relay notes update.
-      updateSeekNote();
-    }
-
-    function updateSeekNote() {
-      const show = settings.chatProvider === 'seek' && activeTab === 'chat';
-      seekRelayNoteEl.classList.toggle('hidden', !show);
-      const showBansos = settings.chatProvider === 'bansos' && activeTab === 'chat';
-      bansosRelayNoteEl.classList.toggle('hidden', !showBansos);
+      // Provider / model controls live in Settings (Muse Glimmer only).
     }
 
     function handleProviderChange() {
-      const val = providerSelectEl.value;
-      settings.chatProvider = ['puter', 'seek', 'nomask', 'gemini', 'freemodel', 'bansos', 'groq', 'anymodel'].includes(val) ? val : 'inferway';
+      settings.chatProvider = 'puter';
+      if (providerSelectEl) providerSelectEl.value = 'puter';
       persistSettings();
       syncModelUI();
-      const labels = {
-        seek: '100milionseek (FREE relay)',
-        nomask: 'NoMask (FREE models)',
-        gemini: 'Google Gemini (FREE tier)',
-        freemodel: 'FreeModel (FREE)',
-        bansos: 'Bansos (FREE relay)',
-        groq: 'Groq (FREE)',
-        anymodel: 'AnyModel (5M free tokens)',
-        puter: 'Muse Glimmer (FREE, no key)',
-        inferway: 'Inferway (paid credits)',
-      };
-      showToast('Provider: ' + labels[settings.chatProvider]);
+      showToast('Muse Glimmer (FREE, no key)');
     }
 
     function handleModelDropdownChange() {
-      const val = modelSelectEl.value;
-      if (val === '__custom__') {
-        openSettingsModal(false);
-        setTimeout(() => { showSettingsPage('chat-model'); document.getElementById('setting-model').focus(); }, 100);
-        return;
-      }
-      const p = getActiveProvider();
-      if (p === 'nomask') settings.nomaskChatModel = val;
-      else if (p === 'gemini') settings.geminiModel = val;
-      else if (p === 'freemodel') settings.freemodelModel = val;
-      else if (p === 'bansos') settings.bansosModel = val;
-      else if (p === 'groq') settings.groqModel = val;
-      else if (p === 'anymodel') settings.anymodelModel = val;
-      else if (p === 'puter') settings.puterModel = val;
-      else settings.model = val;
+      settings.chatProvider = 'puter';
+      settings.puterModel = DEFAULT_PUTER_MODEL;
+      if (modelSelectEl) modelSelectEl.value = DEFAULT_PUTER_MODEL;
       persistSettings();
       syncModelUI();
-      showToast(`Model: ${getShortModelName(val)}`);
+      showToast('Model: Muse Glimmer');
     }
 
     /* -------------------------------------------------------------------------
@@ -3082,16 +2038,7 @@
        provider's models to switch between.
        ------------------------------------------------------------------------- */
     function getProviderModelList() {
-      const p = getActiveProvider();
-      if (p === 'seek') return [{ id: SEEK_MODEL, label: 'DeepSeek V4.1 Flash' }];
-      if (p === 'nomask') return NOMASK_FREE_MODELS.map(m => ({ id: m, label: m }));
-      if (p === 'gemini') return GEMINI_MODELS.map(m => ({ id: m, label: m }));
-      if (p === 'freemodel') return FREEMODEL_MODELS;
-      if (p === 'bansos') return BANSOS_MODELS;
-      if (p === 'groq') return GROQ_MODELS;
-      if (p === 'anymodel') return ANYMODEL_MODELS;
-      if (p === 'puter') return PUTER_MODELS;
-      return PRESET_MODELS.map(m => ({ id: m, label: getShortModelName(m) }));
+      return PUTER_MODELS;
     }
 
     function getModelDisplayLabel(modelId) {
@@ -3113,18 +2060,7 @@
       const topListEl = document.getElementById('top-model-picker-list');
       const topTitleEl = document.getElementById('top-model-picker-title');
       if (!topListEl) return;
-      const providerNames = {
-        seek: '100milionseek',
-        nomask: 'NoMask',
-        gemini: 'Google Gemini',
-        freemodel: 'FreeModel',
-        bansos: 'Bansos',
-        groq: 'Groq',
-        anymodel: 'AnyModel',
-        puter: 'Muse Glimmer · Puter',
-        inferway: 'Inferway',
-      };
-      const titleText = 'Model · ' + (providerNames[getActiveProvider()] || '');
+      const titleText = 'Model · Muse Glimmer';
       if (topTitleEl) topTitleEl.textContent = titleText;
       const current = getActiveChatModel();
       const checkSvg = '<span class="opt-check"><svg fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>';
@@ -3137,14 +2073,6 @@
           </button>
         `;
       }).join('');
-      if (getActiveProvider() !== 'seek' && getActiveProvider() !== 'puter') {
-        html += `
-          <button onclick="pickModelFromPicker('__custom__')" class="opt-card">
-            <span class="opt-label">Custom Model...</span>
-            ${checkSvg}
-          </button>
-        `;
-      }
       if (topListEl) topListEl.innerHTML = html;
     }
 
@@ -3169,79 +2097,25 @@
 
     function pickModelFromPicker(modelId) {
       closeModelPicker();
-      if (modelId === '__custom__') {
-        openSettingsModal(false);
-        setTimeout(() => { showSettingsPage('chat-model'); document.getElementById('setting-model').focus(); }, 100);
-        return;
-      }
-      const p = getActiveProvider();
-      if (p === 'nomask') settings.nomaskChatModel = modelId;
-      else if (p === 'gemini') settings.geminiModel = modelId;
-      else if (p === 'freemodel') settings.freemodelModel = modelId;
-      else if (p === 'bansos') settings.bansosModel = modelId;
-      else if (p === 'groq') settings.groqModel = modelId;
-      else if (p === 'anymodel') settings.anymodelModel = modelId;
-      else if (p === 'puter') settings.puterModel = modelId;
-      else if (p === 'inferway') settings.model = modelId;
+      settings.chatProvider = 'puter';
+      settings.puterModel = DEFAULT_PUTER_MODEL;
       persistSettings();
       syncModelUI();
-      showToast('Model: ' + getModelDisplayLabel(modelId));
+      showToast('Model: Muse Glimmer');
       chatInputEl.focus();
     }
 
     /* -------------------------------------------------------------------------
        Settings Modal
        ------------------------------------------------------------------------- */
-    function openSettingsModal(showMissingKeyBanner = false, showSeekBanner = false, extraBanner = null) {
+    function openSettingsModal() {
+      settings.chatProvider = 'puter';
+      settings.puterModel = DEFAULT_PUTER_MODEL;
       document.getElementById('setting-display-name').value = settings.displayName || 'Rocky';
-      document.getElementById('setting-api-key').value = settings.apiKey || '';
-      document.getElementById('setting-seek-key').value = settings.seekApiKey || '';
-      document.getElementById('setting-nomask-key').value = settings.nomaskApiKey || '';
-      document.getElementById('setting-nvidia-key').value = settings.nvidiaApiKey || '';
-      document.getElementById('setting-gemini-key').value = settings.geminiApiKey || '';
-      document.getElementById('setting-freemodel-key').value = settings.freemodelApiKey || '';
-      document.getElementById('setting-bansos-key').value = settings.bansosApiKey || '';
-      document.getElementById('setting-groq-key').value = settings.groqApiKey || '';
-      document.getElementById('setting-anymodel-key').value = settings.anymodelApiKey || '';
-      document.getElementById('setting-magichour-key').value = settings.magichourApiKey || '';
-      document.getElementById('setting-custom-name').value = settings.customApiName || '';
-      document.getElementById('setting-custom-key').value = settings.customApiKey || '';
-      document.getElementById('setting-endpoint').value = settings.endpoint || DEFAULT_ENDPOINT;
-      document.getElementById('setting-model').value = getActiveProvider() === 'seek'
-        ? (settings.model || DEFAULT_MODEL)
-        : getActiveChatModel();
-      document.getElementById('setting-model-provider').textContent = '— ' + ({
-        seek: 'applies to Inferway',
-        nomask: 'NoMask chat',
-        gemini: 'Google Gemini',
-        freemodel: 'FreeModel chat',
-        bansos: 'Bansos chat',
-        groq: 'Groq chat',
-        anymodel: 'AnyModel chat',
-        puter: 'Muse Glimmer chat (no key)',
-        inferway: 'Inferway',
-      })[getActiveProvider()];
       document.getElementById('setting-system-prompt').value = settings.systemPrompt || '';
       document.getElementById('setting-temperature').value = settings.temperature ?? 0.7;
       document.getElementById('temp-value-label').textContent = settings.temperature ?? 0.7;
       document.getElementById('setting-stream').checked = settings.stream !== false;
-
-      if (showMissingKeyBanner) {
-        missingKeyBannerEl.classList.remove('hidden');
-      } else {
-        missingKeyBannerEl.classList.add('hidden');
-      }
-      if (showSeekBanner) {
-        missingSeekBannerEl.classList.remove('hidden');
-      } else {
-        missingSeekBannerEl.classList.add('hidden');
-      }
-      missingNomaskBannerEl.classList.toggle('hidden', extraBanner !== 'nomask');
-      missingGeminiBannerEl.classList.toggle('hidden', extraBanner !== 'gemini');
-      missingFreemodelBannerEl.classList.toggle('hidden', extraBanner !== 'freemodel');
-      missingBansosBannerEl.classList.toggle('hidden', extraBanner !== 'bansos');
-      missingGroqBannerEl.classList.toggle('hidden', extraBanner !== 'groq');
-      missingAnymodelBannerEl.classList.toggle('hidden', extraBanner !== 'anymodel');
 
       // Reset clear button state
       const clearBtn = document.getElementById('clear-chats-btn');
@@ -3264,18 +2138,7 @@
       if (appScreenEl) appScreenEl.classList.add('settings-pushed');
       syncCustomizeUI();
       refreshSettingsStatuses();
-      // Land on the sub-page for whichever key is missing, so the fix is one tap away
-      let targetPage = null;
-      if (showMissingKeyBanner) targetPage = 'key-inferway';
-      else if (showSeekBanner) targetPage = 'key-seek';
-      else if (extraBanner === 'nomask') targetPage = 'key-nomask';
-      else if (extraBanner === 'gemini') targetPage = 'key-gemini';
-      else if (extraBanner === 'freemodel') targetPage = 'key-freemodel';
-      else if (extraBanner === 'bansos') targetPage = 'key-bansos';
-      else if (extraBanner === 'groq') targetPage = 'key-groq';
-      else if (extraBanner === 'anymodel') targetPage = 'key-anymodel';
-      if (targetPage) showSettingsPage(targetPage);
-      else showSettingsMain();
+      showSettingsMain();
     }
 
     function closeSettingsModal() {
@@ -3344,53 +2207,19 @@
       refreshSettingsStatuses();
     }
 
-    // Row values on the main list: masked key tails, name, model, endpoint host
+    // Row values on the main list: name, model, accent, text size
     function refreshSettingsStatuses() {
-      const keyRows = {
-        inferway: 'setting-api-key',
-        seek: 'setting-seek-key',
-        nomask: 'setting-nomask-key',
-        gemini: 'setting-gemini-key',
-        freemodel: 'setting-freemodel-key',
-        bansos: 'setting-bansos-key',
-        groq: 'setting-groq-key',
-        anymodel: 'setting-anymodel-key',
-        nvidia: 'setting-nvidia-key',
-        magichour: 'setting-magichour-key',
-        custom: 'setting-custom-key',
-      };
-      Object.keys(keyRows).forEach(provider => {
-        const statusEl = document.getElementById('srow-status-' + provider);
-        const input = document.getElementById(keyRows[provider]);
-        if (!statusEl || !input) return;
-        const val = input.value.trim();
-        if (val) {
-          statusEl.innerHTML = '<span class="dot" style="background:#34c759"></span><span style="color:#a7d7ae">••••' + escapeHtml(val.slice(-4)) + '</span>';
-        } else {
-          statusEl.textContent = 'Not set';
-        }
-      });
       const nameVal = document.getElementById('srow-name-val');
       const nameValCustomize = document.getElementById('srow-name-val-customize');
       const nameInput = document.getElementById('setting-display-name');
       if (nameVal && nameInput) nameVal.textContent = nameInput.value.trim() || 'Rocky';
       if (nameValCustomize && nameInput) nameValCustomize.textContent = nameInput.value.trim() || 'Rocky';
       const modelVal = document.getElementById('srow-model-val');
-      const modelInput = document.getElementById('setting-model');
-      if (modelVal && modelInput) modelVal.textContent = getShortModelName(modelInput.value.trim() || DEFAULT_MODEL);
-      const epVal = document.getElementById('srow-endpoint-val');
-      const epInput = document.getElementById('setting-endpoint');
-      if (epVal && epInput) {
-        try { epVal.textContent = new URL(epInput.value.trim() || DEFAULT_ENDPOINT).hostname; }
-        catch (_) { epVal.textContent = 'Custom'; }
-      }
+      if (modelVal) modelVal.textContent = 'Muse Glimmer';
       const provVal = document.getElementById('srow-provider-val');
-      const provSel = document.getElementById('provider-select');
-      if (provVal && provSel && provSel.selectedIndex >= 0) {
-        provVal.textContent = provSel.options[provSel.selectedIndex].textContent.split('·')[0].trim();
-      }
+      if (provVal) provVal.textContent = 'Muse Glimmer';
       const pickVal = document.getElementById('srow-modelpick-val');
-      if (pickVal && modelInput) pickVal.textContent = getShortModelName(modelInput.value.trim() || DEFAULT_MODEL);
+      if (pickVal) pickVal.textContent = 'Muse Glimmer';
       const accentVal = document.getElementById('srow-accent-val');
       if (accentVal) {
         const a = settings.accentColor || 'orange';
@@ -3403,289 +2232,24 @@
       }
     }
 
-    /* -------------------------------------------------------------------------
-       Test Key — one lightweight authenticated request per provider.
-       Reports exactly what the provider answered; a browser network/CORS
-       block is reported as unverifiable, never as success.
-       ------------------------------------------------------------------------- */
-    async function testProviderKey(provider) {
-      const inputIds = {
-        inferway: 'setting-api-key', seek: 'setting-seek-key', nomask: 'setting-nomask-key',
-        gemini: 'setting-gemini-key', freemodel: 'setting-freemodel-key', bansos: 'setting-bansos-key',
-        groq: 'setting-groq-key', anymodel: 'setting-anymodel-key', nvidia: 'setting-nvidia-key', magichour: 'setting-magichour-key',
-      };
-      const input = document.getElementById(inputIds[provider]);
-      const btn = document.getElementById('test-btn-' + provider);
-      const out = document.getElementById('test-result-' + provider);
-      if (!input || !out) return;
-      const key = input.value.trim();
-      if (!key) {
-        out.textContent = 'Enter a key first, then test it.';
-        out.style.color = '#f0b35e';
-        return;
-      }
-      let url;
-      let headers = { 'Authorization': 'Bearer ' + key };
-      let okExtra = [];
-      if (provider === 'inferway') {
-        const ep = (document.getElementById('setting-endpoint').value.trim() || DEFAULT_ENDPOINT);
-        url = ep.replace(/\/chat\/completions\/?$/, '') + '/models';
-      } else if (provider === 'seek') url = 'https://100milionseek.top/v1/models';
-      else if (provider === 'nomask') url = 'https://api.nomask.ai/v1/models';
-      else if (provider === 'gemini') { url = 'https://generativelanguage.googleapis.com/v1beta/models'; headers = { 'x-goog-api-key': key }; }
-      else if (provider === 'freemodel') url = 'https://freemodel.in/v1/models';
-      else if (provider === 'bansos') url = 'https://bansos.gratis/v1/models';
-      else if (provider === 'groq') url = 'https://api.groq.com/openai/v1/models';
-      else if (provider === 'anymodel') url = 'https://anymodel.org/v1/balance';
-      else if (provider === 'nvidia') url = 'https://integrate.api.nvidia.com/v1/models';
-      else if (provider === 'magichour') { url = 'https://api.magichour.ai/v1/video-projects/connection-check'; okExtra = [404]; }
-      else return;
-
-      if (btn) { btn.disabled = true; btn.textContent = 'Testing…'; }
-      out.textContent = 'Contacting provider…';
-      out.style.color = '#8e8e93';
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-      try {
-        const res = await fetch(url, { method: 'GET', headers, signal: controller.signal });
-        clearTimeout(timer);
-        if (res.ok || okExtra.includes(res.status)) {
-          let okText = 'Key works — provider accepted it.';
-          if (provider === 'anymodel') {
-            try {
-              const data = await res.json();
-              const bal = [data && data.balance, data && data.tokens, data && data.balance_tokens,
-                           data && data.data && data.data.balance, data && data.data && data.data.tokens]
-                .find(v => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '' && !isNaN(Number(v))));
-              if (bal !== undefined) okText = 'Key works — balance: ' + Number(bal).toLocaleString() + ' tokens.';
-            } catch (_) { /* balance shape unknown — plain success is fine */ }
-          }
-          out.textContent = okText;
-          out.style.color = '#4ade80';
-        } else if (provider === 'anymodel' && res.status === 402) {
-          out.textContent = 'Key reached AnyModel, but the balance is out or the key limit is reached (HTTP 402). Top up or raise the key limit in the anymodel.org dashboard.';
-          out.style.color = '#f0b35e';
-        } else if (res.status === 401 || res.status === 403) {
-          out.textContent = 'Key rejected by the provider (HTTP ' + res.status + '). Check the key and try again.';
-          out.style.color = '#f08080';
-        } else {
-          out.textContent = 'Provider replied HTTP ' + res.status + ' — the key reached it, but the check was inconclusive.';
-          out.style.color = '#f0b35e';
-        }
-      } catch (err) {
-        clearTimeout(timer);
-        out.textContent = 'Could not verify from the browser (network/CORS). The key is still saved below — try it in chat.';
-        out.style.color = '#f0b35e';
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'Test key'; }
-      }
-    }
-
-    function toggleApiKeyVisibility() {
-      const input = document.getElementById('setting-api-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleNomaskKeyVisibility() {
-      const input = document.getElementById('setting-nomask-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleSeekKeyVisibility() {
-      const input = document.getElementById('setting-seek-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleNvidiaKeyVisibility() {
-      const input = document.getElementById('setting-nvidia-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleGeminiKeyVisibility() {
-      const input = document.getElementById('setting-gemini-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    // Scroll the Settings modal to the Gemini key field and focus it, so a
-    // send blocked by a missing/wrong Gemini key lands the user right at the
-    // field they need to fix instead of the top of a long modal.
-    function focusGeminiKeyField() {
-      setTimeout(() => {
-        showSettingsPage('key-gemini');
-        const input = document.getElementById('setting-gemini-key');
-        if (!input) return;
-        try { input.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) { input.scrollIntoView(); }
-        try { input.focus({ preventScroll: true }); } catch (_) { input.focus(); }
-      }, 80);
-    }
-
-    function toggleFreemodelKeyVisibility() {
-      const input = document.getElementById('setting-freemodel-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleBansosKeyVisibility() {
-      const input = document.getElementById('setting-bansos-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleGroqKeyVisibility() {
-      const input = document.getElementById('setting-groq-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleAnymodelKeyVisibility() {
-      const input = document.getElementById('setting-anymodel-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleMagichourKeyVisibility() {
-      const input = document.getElementById('setting-magichour-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    function toggleCustomKeyVisibility() {
-      const input = document.getElementById('setting-custom-key');
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    /* -------------------------------------------------------------------------
-       API key delete buttons — per-key trash buttons and Delete all.
-       Deleting takes effect immediately and persists to localStorage.
-       ------------------------------------------------------------------------- */
-    const KEY_FIELD_MAP = {
-      inferway:  { inputId: 'setting-api-key',       settingKey: 'apiKey',          label: 'Inferway' },
-      seek:      { inputId: 'setting-seek-key',      settingKey: 'seekApiKey',      label: '100milionseek' },
-      nomask:    { inputId: 'setting-nomask-key',    settingKey: 'nomaskApiKey',    label: 'NoMask' },
-      nvidia:    { inputId: 'setting-nvidia-key',    settingKey: 'nvidiaApiKey',    label: 'NVIDIA' },
-      gemini:    { inputId: 'setting-gemini-key',    settingKey: 'geminiApiKey',    label: 'Google Gemini' },
-      freemodel: { inputId: 'setting-freemodel-key', settingKey: 'freemodelApiKey', label: 'FreeModel' },
-      bansos:    { inputId: 'setting-bansos-key',    settingKey: 'bansosApiKey',    label: 'Bansos' },
-      groq:      { inputId: 'setting-groq-key',      settingKey: 'groqApiKey',      label: 'Groq' },
-      anymodel:  { inputId: 'setting-anymodel-key',  settingKey: 'anymodelApiKey',  label: 'AnyModel' },
-      magichour: { inputId: 'setting-magichour-key', settingKey: 'magichourApiKey', label: 'Magic Hour' },
-      custom:    { inputId: 'setting-custom-key',    settingKey: 'customApiKey',    label: 'Custom API' },
-    };
-
-    function deleteApiKey(provider) {
-      const entry = KEY_FIELD_MAP[provider];
-      if (!entry) return;
-      const input = document.getElementById(entry.inputId);
-      if (input) input.value = '';
-      settings[entry.settingKey] = '';
-      persistSettings();
-      syncModelUI();
-      updateImageKeyNotice();
-      updateVideoKeyNotice();
-      refreshSettingsStatuses();
-      const resultEl = document.getElementById('test-result-' + provider);
-      if (resultEl) resultEl.textContent = '';
-      showToast(entry.label + ' key deleted');
-    }
-
-    let deleteAllKeysTimeout = null;
-    function handleDeleteAllKeys() {
-      const btn = document.getElementById('delete-all-keys-btn');
-      if (!btn) return;
-      if (btn.dataset.confirming !== 'true') {
-        btn.dataset.confirming = 'true';
-        btn.textContent = 'Tap again to delete all keys';
-        clearTimeout(deleteAllKeysTimeout);
-        deleteAllKeysTimeout = setTimeout(() => {
-          btn.dataset.confirming = 'false';
-          btn.textContent = 'Delete all';
-        }, 3500);
-        return;
-      }
-      clearTimeout(deleteAllKeysTimeout);
-      btn.dataset.confirming = 'false';
-      btn.textContent = 'Delete all';
-      Object.keys(KEY_FIELD_MAP).forEach(p => {
-        const entry = KEY_FIELD_MAP[p];
-        const input = document.getElementById(entry.inputId);
-        if (input) input.value = '';
-        settings[entry.settingKey] = '';
-        const resultEl = document.getElementById('test-result-' + p);
-        if (resultEl) resultEl.textContent = '';
-      });
-      const customNameInput = document.getElementById('setting-custom-name');
-      if (customNameInput) customNameInput.value = '';
-      settings.customApiName = '';
-      persistSettings();
-      syncModelUI();
-      updateImageKeyNotice();
-      updateVideoKeyNotice();
-      refreshSettingsStatuses();
-      showToast('All API keys deleted');
-    }
-
     function saveSettings() {
       const newDisplayName = document.getElementById('setting-display-name').value.trim() || 'Rocky';
-      const newKey = document.getElementById('setting-api-key').value.trim();
-      const newSeekKey = document.getElementById('setting-seek-key').value.trim();
-      const newNomaskKey = document.getElementById('setting-nomask-key').value.trim();
-      const newNvidiaKey = document.getElementById('setting-nvidia-key').value.trim();
-      const newGeminiKey = document.getElementById('setting-gemini-key').value.trim();
-      const newFreemodelKey = document.getElementById('setting-freemodel-key').value.trim();
-      const newBansosKey = document.getElementById('setting-bansos-key').value.trim();
-      const newGroqKey = document.getElementById('setting-groq-key').value.trim();
-      const newAnymodelKey = document.getElementById('setting-anymodel-key').value.trim();
-      const newMagichourKey = document.getElementById('setting-magichour-key').value.trim();
-      const newCustomName = document.getElementById('setting-custom-name').value.trim();
-      const newCustomKey = document.getElementById('setting-custom-key').value.trim();
-      const newEndpoint = document.getElementById('setting-endpoint').value.trim() || DEFAULT_ENDPOINT;
-      const newModel = document.getElementById('setting-model').value.trim() || DEFAULT_MODEL;
       const newSystemPrompt = document.getElementById('setting-system-prompt').value.trim() || 'You are a helpful, smart AI assistant.';
       const newTemp = parseFloat(document.getElementById('setting-temperature').value);
       const newStream = document.getElementById('setting-stream').checked;
-
       settings = {
+        ...settings,
         displayName: newDisplayName,
         accentColor: settings.accentColor || 'orange',
         chatFontSize: settings.chatFontSize || 'medium',
-        apiKey: newKey,
-        seekApiKey: newSeekKey,
-        nomaskApiKey: newNomaskKey,
-        nvidiaApiKey: newNvidiaKey,
-        geminiApiKey: newGeminiKey,
-        freemodelApiKey: newFreemodelKey,
-        bansosApiKey: newBansosKey,
-        groqApiKey: newGroqKey,
-        anymodelApiKey: newAnymodelKey,
-        magichourApiKey: newMagichourKey,
-        customApiName: newCustomName,
-        customApiKey: newCustomKey,
-        chatProvider: settings.chatProvider || 'inferway',
-        imageProvider: settings.imageProvider || 'nomask',
-        videoProvider: settings.videoProvider || 'nvidia',
-        endpoint: newEndpoint,
-        model: settings.model || DEFAULT_MODEL,
-        nomaskChatModel: settings.nomaskChatModel || DEFAULT_NOMASK_CHAT_MODEL,
-        geminiModel: settings.geminiModel || DEFAULT_GEMINI_MODEL,
-        freemodelModel: settings.freemodelModel || DEFAULT_FREEMODEL_MODEL,
-        bansosModel: settings.bansosModel || DEFAULT_BANSOS_MODEL,
-        groqModel: settings.groqModel || DEFAULT_GROQ_MODEL,
-        anymodelModel: settings.anymodelModel || DEFAULT_ANYMODEL_MODEL,
-        puterModel: settings.puterModel || DEFAULT_PUTER_MODEL,
+        chatProvider: 'puter',
+        puterModel: DEFAULT_PUTER_MODEL,
         systemPrompt: newSystemPrompt,
         temperature: isNaN(newTemp) ? 0.7 : newTemp,
         stream: newStream,
       };
-      // The Model ID field edits the active provider's model (Inferway for the relay provider).
-      const activeProvider = getActiveProvider();
-      if (activeProvider === 'nomask') settings.nomaskChatModel = newModel;
-      else if (activeProvider === 'gemini') settings.geminiModel = newModel;
-      else if (activeProvider === 'freemodel') settings.freemodelModel = newModel;
-      else if (activeProvider === 'bansos') settings.bansosModel = newModel;
-      else if (activeProvider === 'groq') settings.groqModel = newModel;
-      else if (activeProvider === 'anymodel') settings.anymodelModel = newModel;
-      else if (activeProvider === 'puter') settings.puterModel = newModel;
-      else settings.model = newModel;
-
       persistSettings();
       syncModelUI();
-      updateImageKeyNotice();
-      updateVideoKeyNotice();
       updateGreeting();
       closeSettingsModal();
       showToast('Saved');
@@ -3912,40 +2476,9 @@
     }
 
     function renderErrorAlert(errorText, isNetwork, providerLabel, isKeyError) {
-      if (isKeyError) {
-        return `
-          <div class="alert-3d p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200 text-xs sm:text-sm space-y-2">
-            <div class="font-semibold text-rose-300">Gemini API key missing or invalid</div>
-            <p class="leading-relaxed text-rose-100/90">
-              Google Gemini refused the request because the Gemini API key saved in Settings is missing or invalid. Open Settings, paste a valid Gemini API key, then send again. You can get a free key from Google AI Studio at
-              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-medium text-rose-200">aistudio.google.com/apikey</a>.
-            </p>
-            <button onclick="openSettingsModal(false, false, 'gemini')" class="mt-1 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-100 text-xs font-medium transition">
-              Open Settings
-            </button>
-            <div class="text-[11px] text-rose-300/70">Google said: ${escapeHtml(errorText)}</div>
-          </div>
-        `;
-      }
-      if (isNetwork) {
-        const provider = providerLabel || 'chat';
-        return `
-          <div class="alert-3d p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm space-y-2">
-            <div class="font-semibold flex items-center gap-2 text-amber-300">
-              <span>⚠️ Couldn't reach the ${escapeHtml(provider)} API</span>
-            </div>
-            <p class="leading-relaxed text-amber-100/90">
-              The request could not reach the API — this is a network problem, or the service is temporarily down. It is <strong>not</strong> a CORS block: these APIs allow direct browser calls, and the app already retried automatically. Check your internet connection, wait a moment and try again, or switch provider in the header. If it keeps failing, you can route Inferway requests through your own <strong>Proxy URL</strong> in Settings.
-            </p>
-            <button onclick="openSettingsModal(false)" class="mt-1 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-100 text-xs font-medium transition">
-              Open Settings
-            </button>
-          </div>
-        `;
-      }
       return `
         <div class="alert-3d p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200 text-xs sm:text-sm leading-relaxed">
-          <div class="font-semibold text-rose-300 mb-1">Request Error</div>
+          <div class="font-semibold text-rose-300 mb-1">Muse Glimmer error</div>
           <div>${escapeHtml(errorText)}</div>
         </div>
       `;
@@ -4383,16 +2916,14 @@
     });
 
     /* -------------------------------------------------------------------------
-       Bottom Navigation (Chat · Projects · Code · Files)
+       Bottom Navigation (Chat · Projects · Code)
        ------------------------------------------------------------------------- */
     const NAV_ACTIVE_CLS = 'flex-1 flex items-center justify-center py-2.5 rounded-full bg-obsidian-elevated text-white transition';
     const NAV_IDLE_CLS = 'flex-1 flex items-center justify-center py-2.5 rounded-full text-slate-400 hover:text-white transition';
 
     function updateBottomNav() {
       const chatBtn = document.getElementById('nav-chat');
-      const filesBtn = document.getElementById('nav-files');
       if (chatBtn) chatBtn.className = activeTab === 'chat' ? NAV_ACTIVE_CLS : NAV_IDLE_CLS;
-      if (filesBtn) filesBtn.className = activeTab === 'image' ? NAV_ACTIVE_CLS : NAV_IDLE_CLS;
     }
 
     function startCodeChat() {
@@ -4435,67 +2966,8 @@
       const text = chatInputEl.value.trim();
       if (!text) return;
 
-      // Require the active chat provider's API key
-      const activeProvider = getActiveProvider();
-      if (activeProvider === 'seek') {
-        if (!settings.seekApiKey || !settings.seekApiKey.trim()) {
-          openSettingsModal(false, true);
-          return;
-        }
-      } else if (activeProvider === 'nomask') {
-        if (!settings.nomaskApiKey || !settings.nomaskApiKey.trim()) {
-          openSettingsModal(false, false, 'nomask');
-          return;
-        }
-      } else if (activeProvider === 'gemini') {
-        const geminiKey = (settings.geminiApiKey || '').trim();
-        if (!geminiKey) {
-          // No key saved: say so plainly, open Settings on the Gemini banner
-          // and put the cursor in the Gemini key field (it sits far down the
-          // modal, so without this the send just looks like nothing happened).
-          openSettingsModal(false, false, 'gemini');
-          focusGeminiKeyField();
-          showToast('Gemini API key needed — paste your free key in Settings');
-          return;
-        }
-        if (/^(sk-|gsk_|hms-|nvapi-|nmk_|inferway_)/.test(geminiKey)) {
-          // A key from another provider was pasted into the Gemini field —
-          // Google will always reject it, so flag it before sending.
-          openSettingsModal(false, false, 'gemini');
-          focusGeminiKeyField();
-          showToast('That looks like another provider\u2019s key — Gemini keys start with AIza\u2026');
-          return;
-        }
-      } else if (activeProvider === 'freemodel') {
-        if (!settings.freemodelApiKey || !settings.freemodelApiKey.trim()) {
-          openSettingsModal(false, false, 'freemodel');
-          return;
-        }
-      } else if (activeProvider === 'bansos') {
-        if (!settings.bansosApiKey || !settings.bansosApiKey.trim()) {
-          openSettingsModal(false, false, 'bansos');
-          return;
-        }
-      } else if (activeProvider === 'groq') {
-        if (!settings.groqApiKey || !settings.groqApiKey.trim()) {
-          openSettingsModal(false, false, 'groq');
-          return;
-        }
-      } else if (activeProvider === 'anymodel') {
-        if (!settings.anymodelApiKey || !settings.anymodelApiKey.trim()) {
-          openSettingsModal(false, false, 'anymodel');
-          return;
-        }
-      } else if (activeProvider === 'puter') {
-        // Muse Glimmer via Puter needs no API key — nothing to check.
-      } else {
-        // Require Inferway API key if using the default Inferway endpoint
-        const isDefaultUrl = (settings.endpoint || DEFAULT_ENDPOINT).trim() === DEFAULT_ENDPOINT;
-        if (isDefaultUrl && (!settings.apiKey || !settings.apiKey.trim())) {
-          openSettingsModal(true);
-          return;
-        }
-      }
+      // Muse Glimmer via Puter needs no API key — nothing to check.
+      settings.chatProvider = 'puter';
 
       // Create a new chat if none active
       let chat = getActiveChat();
@@ -4550,12 +3022,7 @@
       return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    // Read an API error response and return the provider's real message.
-    // Providers shape errors differently — and Google's Gemini endpoint wraps
-    // its error in a one-element JSON array: [{ "error": { "message": "..." } }],
-    // which a plain `body.error.message` lookup misses (that is why Gemini
-    // failures used to surface as a bare "HTTP 400"). This unwraps arrays,
-    // checks every common field, and falls back to the raw body text.
+    // Read an error response and return its real message.
     async function readApiError(response) {
       const fallback = `HTTP ${response.status}${response.statusText ? ' ' + response.statusText : ''}`;
       let raw = '';
@@ -4616,8 +3083,7 @@
       });
 
       const activeProvider = getActiveProvider();
-      const providerLabels = { seek: '100milionseek', nomask: 'NoMask', gemini: 'Gemini', freemodel: 'FreeModel', bansos: 'Bansos', groq: 'Groq', anymodel: 'AnyModel', puter: 'Muse Glimmer', inferway: 'Inferway' };
-      assistantMsg.providerLabel = providerLabels[activeProvider];
+      assistantMsg.providerLabel = 'Muse Glimmer';
       // Muse Glimmer via Puter.js — no API key, no fetch endpoint.
       // Streaming chunks arrive as part.text; stop button breaks the loop.
       if (activeProvider === 'puter') {
@@ -4626,8 +3092,7 @@
             throw new Error('Muse Glimmer could not load (Puter.js blocked or offline). Check your connection, disable any blocker for js.puter.com, and try again.');
           }
           const stream = await puter.ai.chat(apiMessages, {
-            model: getActiveChatModel(),
-            stream: settings.stream !== false,
+                  stream: settings.stream !== false,
           });
           if (settings.stream !== false && stream && typeof stream[Symbol.asyncIterator] === 'function') {
             for await (const part of stream) {
@@ -4662,7 +3127,7 @@
             assistantMsg.content = /sign|auth|login|popup|blocked/i.test(raw)
               ? 'Muse Glimmer needs a free Puter sign-in. Allow the Puter popup, sign in (free), then send again. (' + raw + ')'
               : /quota|limit|balance|insufficient|rate/i.test(raw)
-                ? 'Muse Glimmer free limit reached on your Puter account — wait a bit and try again, or pick another free model in Settings. (' + raw + ')'
+                ? 'Muse Glimmer free limit reached on your Puter account — wait a bit and try again, (' + raw + ')'
                 : 'Muse Glimmer error: ' + raw;
           }
         } finally {
@@ -4679,205 +3144,6 @@
         return;
       }
 
-      let endpoint, activeApiKey;
-      if (activeProvider === 'seek') {
-        endpoint = SEEK_ENDPOINT;
-        activeApiKey = settings.seekApiKey;
-      } else if (activeProvider === 'nomask') {
-        endpoint = NOMASK_CHAT_ENDPOINT;
-        activeApiKey = settings.nomaskApiKey;
-      } else if (activeProvider === 'gemini') {
-        endpoint = GEMINI_CHAT_ENDPOINT;
-        activeApiKey = settings.geminiApiKey;
-      } else if (activeProvider === 'freemodel') {
-        endpoint = FREEMODEL_CHAT_ENDPOINT;
-        activeApiKey = settings.freemodelApiKey;
-      } else if (activeProvider === 'bansos') {
-        endpoint = BANSOS_CHAT_ENDPOINT;
-        activeApiKey = settings.bansosApiKey;
-      } else if (activeProvider === 'groq') {
-        endpoint = GROQ_CHAT_ENDPOINT;
-        activeApiKey = settings.groqApiKey;
-      } else if (activeProvider === 'anymodel') {
-        endpoint = ANYMODEL_CHAT_ENDPOINT;
-        activeApiKey = settings.anymodelApiKey;
-      } else {
-        endpoint = (settings.endpoint || DEFAULT_ENDPOINT).trim();
-        activeApiKey = settings.apiKey;
-      }
-      const headers = { 'Content-Type': 'application/json' };
-      if (activeApiKey && activeApiKey.trim()) {
-        headers['Authorization'] = `Bearer ${activeApiKey.trim()}`;
-      }
-
-      const payload = {
-        model: getActiveChatModel(),
-        messages: apiMessages,
-        temperature: settings.temperature ?? 0.7,
-        stream: settings.stream !== false,
-      };
-
-      // Requests go only to the active provider's own endpoint (for Inferway,
-      // the URL configured in Settings, which may be the user's own backend
-      // proxy). The user's key is never sent to any third-party proxy.
-      const requestTargets = [{ url: endpoint }];
-
-      try {
-        let response = null;
-        let lastNetworkError = null;
-
-        // Each target is tried up to 3 times (initial attempt + 2 automatic
-        // retries with a short wait) before moving on / giving up.
-        for (const target of requestTargets) {
-          for (let attemptNum = 0; attemptNum < 3; attemptNum++) {
-            try {
-              response = await fetch(target.url, {
-                method: 'POST',
-                headers,
-                body: JSON.stringify(payload),
-                signal: abortController.signal,
-              });
-              lastNetworkError = null;
-              // Retry transient server errors as well; other HTTP errors are final.
-              if (!response.ok && (response.status >= 500 || response.status === 429) && attemptNum < 2) {
-                showToast('Server busy — retrying… (' + (attemptNum + 1) + '/2)');
-                await waitMs(1000 * (attemptNum + 1));
-                response = null;
-                continue;
-              }
-              break;
-            } catch (fetchErr) {
-              if (fetchErr.name === 'AbortError') throw fetchErr;
-              response = null;
-              lastNetworkError = fetchErr;
-              if (attemptNum < 2) {
-                showToast('Connection failed — retrying… (' + (attemptNum + 1) + '/2)');
-                await waitMs(1000 * (attemptNum + 1));
-                if (abortController && abortController.signal.aborted) {
-                  const abortErr = new Error('Aborted');
-                  abortErr.name = 'AbortError';
-                  throw abortErr;
-                }
-              }
-            }
-          }
-          if (response) break;
-        }
-
-        if (!response) {
-          throw lastNetworkError || new Error('Network request failed.');
-        }
-
-        if (!response.ok) {
-          const { detail } = await readApiError(response);
-          let errDetail = detail;
-          // Gemini reports a wrong/expired key as HTTP 400 — point at the fix.
-          if (activeProvider === 'gemini' && /api key/i.test(detail)) {
-            errDetail += ' Check that the Google Gemini API key in Settings is the right one — free keys are at aistudio.google.com/apikey.';
-          }
-          // Bansos is a shared free relay — a full queue just means try again shortly.
-          if (activeProvider === 'bansos' && /queue|busy|capacity|rate/i.test(detail)) {
-            errDetail += ' Bansos is busy right now — wait a few seconds and try again.';
-          }
-          // Groq reports a wrong/expired key as HTTP 401 — point at the fix.
-          if (activeProvider === 'groq' && /invalid api key|unauthorized/i.test(detail)) {
-            errDetail += ' Check that the Groq API key in Settings is the right one — free keys are at console.groq.com.';
-          }
-          // AnyModel: 401 = bad key; 402 = balance out or this key's limit reached.
-          if (activeProvider === 'anymodel' && response.status === 401) {
-            errDetail += ' Check that the AnyModel API key in Settings is the right one — keys are in the anymodel.org dashboard.';
-          }
-          if (activeProvider === 'anymodel' && response.status === 402) {
-            errDetail += ' Your AnyModel balance is out or this key\'s limit is reached — top up or raise the key limit in the anymodel.org dashboard, or switch to the free am/free model.';
-          }
-          // Groq's free tier is rate-limited — hitting the cap just means wait a bit.
-          if (activeProvider === 'groq' && /rate limit/i.test(detail)) {
-            errDetail += ' You have hit Groq\'s free-tier rate limit — wait a moment and try again, or switch to the smaller Llama 3.1 8B Instant model.';
-          }
-          const finalError = new Error(errDetail);
-          // A Gemini key problem gets its own plain-language error panel
-          // (renderErrorAlert): the saved key is missing or invalid and the fix
-          // is a free key from AI Studio. Google signals it as HTTP 400
-          // ("Please pass a valid API key" / "API key not valid"), 401 or 403.
-          if (activeProvider === 'gemini' && (response.status === 401 || response.status === 403 || /api key|api_key_invalid/i.test(detail))) {
-            finalError.isKeyError = true;
-          }
-          // Gemini's free tier is rate-limited; after the automatic retries
-          // above, the user just needs to wait a bit.
-          if (activeProvider === 'gemini' && (response.status === 429 || /quota|rate limit/i.test(detail))) {
-            finalError.message = errDetail + ' Gemini\'s free tier is rate-limited — wait a minute and try again.';
-          }
-          throw finalError;
-        }
-
-        const contentType = response.headers.get('content-type') || '';
-
-        // Handle SSE Streaming Response
-        if (payload.stream && response.body && !contentType.includes('application/json')) {
-          const reader = response.body.getReader();
-          const decoder = new TextDecoder('utf-8');
-          let buffer = '';
-
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop() || '';
-
-            for (const rawLine of lines) {
-              const line = rawLine.trim();
-              if (!line || !line.startsWith('data:')) continue;
-              const dataStr = line.slice(5).trim();
-              if (dataStr === '[DONE]') break;
-
-              try {
-                const parsed = JSON.parse(dataStr);
-                const delta = parsed.choices?.[0]?.delta?.content;
-                if (typeof delta === 'string') {
-                  assistantMsg.content += delta;
-                  updateStreamingMessageDOM(chat.messages.length - 1, assistantMsg.content);
-                }
-              } catch (_) {
-                // Ignore partial/keep-alive JSON chunks
-              }
-            }
-          }
-        } else {
-          // Handle Standard Non-Streaming JSON Response
-          const data = await response.json();
-          let replyText = data.choices?.[0]?.message?.content ?? data.choices?.[0]?.text ?? '';
-          // Some providers return content as an array of text parts — join them.
-          if (Array.isArray(replyText)) {
-            replyText = replyText.map(part => typeof part === 'string' ? part : ((part && part.text) || '')).join('');
-          }
-          assistantMsg.content = replyText || '(Empty response from model)';
-        }
-      } catch (err) {
-        if (err.name === 'AbortError') {
-          if (!assistantMsg.content) {
-            assistantMsg.content = '_Generation stopped._';
-          }
-        } else {
-          const isNetworkFailure = err instanceof TypeError && /fetch|network/i.test(err.message);
-          assistantMsg.isError = true;
-          assistantMsg.isNetwork = isNetworkFailure;
-          assistantMsg.isKeyError = !!err.isKeyError;
-          assistantMsg.content = err.message || 'Unknown error occurred.';
-        }
-      } finally {
-        assistantMsg.streaming = false;
-        setGeneratingState(false);
-        abortController = null;
-        persistChats();
-        renderActiveChat();
-        // Voice talk screen: read the reply aloud when the speaker is on
-        if (pendingVoiceReply) {
-          pendingVoiceReply = false;
-          if (!assistantMsg.isError && assistantMsg.content) speakReplyText(assistantMsg.content);
-        }
-      }
     }
 
     /* Streaming DOM updates are batched into ONE render per animation
@@ -5269,634 +3535,17 @@
     }
 
     /* -------------------------------------------------------------------------
-       View Tabs (Chat / Image / Video)
+       View Tabs — chat only (Muse Glimmer)
        ------------------------------------------------------------------------- */
-    const TAB_ACTIVE_CLS = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-elevated text-white border border-obsidian-border transition';
-    const TAB_IDLE_CLS = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-400 hover:text-white border border-transparent transition';
-
     function switchTab(tab) {
-      activeTab = tab;
-      const isImage = tab === 'image';
-      const isVideo = tab === 'video';
-      const isStudio = isImage || isVideo;
-      imageViewEl.classList.toggle('hidden', !isImage);
-      imageViewEl.classList.toggle('flex', isImage);
-      videoViewEl.classList.toggle('hidden', !isVideo);
-      videoViewEl.classList.toggle('flex', isVideo);
-      chatScrollContainerEl.classList.toggle('hidden', isStudio);
-      chatComposerEl.classList.toggle('hidden', isStudio);
+      activeTab = 'chat';
+      if (chatScrollContainerEl) chatScrollContainerEl.classList.remove('hidden');
+      if (chatComposerEl) chatComposerEl.classList.remove('hidden');
       updateHeaderControls();
       updateBottomNav();
-      document.getElementById('tab-btn-chat').className = tab === 'chat' ? TAB_ACTIVE_CLS : TAB_IDLE_CLS;
-      document.getElementById('tab-btn-image').className = isImage ? TAB_ACTIVE_CLS : TAB_IDLE_CLS;
-      document.getElementById('tab-btn-video').className = isVideo ? TAB_ACTIVE_CLS : TAB_IDLE_CLS;
-      if (isImage) {
-        updateImageKeyNotice();
-        imgPromptEl.focus();
-      } else if (isVideo) {
-        updateVideoKeyNotice();
-        vidPromptEl.focus();
-      } else {
-        chatInputEl.focus();
-      }
+      chatInputEl.focus();
     }
 
-    /* -------------------------------------------------------------------------
-       Image Studio (NoMask Images API)
-       ------------------------------------------------------------------------- */
-    function setupImageEvents() {
-      imgPromptEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          generateImage();
-        }
-      });
-    }
-
-    function handleImageProviderChange() {
-      settings.imageProvider = imgProviderEl.value === 'nvidia' ? 'nvidia' : 'nomask';
-      persistSettings();
-      applyImageProviderUI();
-    }
-
-    function applyImageProviderUI() {
-      const isNvidia = settings.imageProvider === 'nvidia';
-      imgProviderEl.value = isNvidia ? 'nvidia' : 'nomask';
-      imgModelEl.classList.toggle('hidden', isNvidia);
-      document.getElementById('img-nvidia-model-group').classList.toggle('hidden', !isNvidia);
-      renderImgProviderCards();
-      renderImgSizeCards();
-      renderImgNvidiaModelCards();
-      updateImageKeyNotice();
-    }
-
-    function updateImageKeyNotice() {
-      const isNvidia = settings.imageProvider === 'nvidia';
-      const activeKey = isNvidia ? settings.nvidiaApiKey : settings.nomaskApiKey;
-      const hasKey = !!(activeKey && activeKey.trim());
-      imgKeyNeededEl.classList.toggle('hidden', hasKey);
-      if (!hasKey) {
-        imgKeyNeededTitleEl.textContent = isNvidia ? 'NVIDIA API key needed' : 'NoMask API key needed';
-        imgKeyNeededTextEl.textContent = isNvidia
-          ? 'Image generation with NVIDIA uses your own NVIDIA API key (nvapi-...). Get a free key at build.nvidia.com, then add it once in Settings — it stays only in your browser, masked, and is never shared.'
-          : 'Image generation uses your own NoMask API key. Add it once in Settings — it stays only in your browser, masked, and is never shared.';
-      }
-    }
-
-    function showImageError(message) {
-      imgErrorTextEl.textContent = message;
-      imgErrorEl.classList.remove('hidden');
-    }
-
-    function hideImageError() {
-      imgErrorEl.classList.add('hidden');
-      imgErrorTextEl.textContent = '';
-    }
-
-    function setImageGeneratingState(active) {
-      isGeneratingImage = active;
-      imgGenerateBtnEl.disabled = active;
-      imgGenerateBtnEl.textContent = active ? 'Generating…' : 'Generate Image';
-    }
-
-    async function postImageRequest(key, payload) {
-      return fetch(NOMASK_IMAGE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${key}`,
-        },
-        body: JSON.stringify(payload),
-      });
-    }
-
-    async function nomaskAttempt(key, payload) {
-      const response = await postImageRequest(key, payload);
-      if (response.ok) {
-        return { ok: true, data: await response.json() };
-      }
-      const { detail, param } = await readApiError(response);
-      return { ok: false, status: response.status, detail, param };
-    }
-
-    async function requestNomaskImage(key, prompt, sizeValue, model) {
-      // NoMask image models take aspect_ratio (not the OpenAI size field), and a
-      // model ID is mandatory. Not every model accepts every ratio (e.g. Recraft
-      // has no 1:1), so fall back to 'auto', then to no ratio, when the API
-      // rejects the requested one.
-      const aspectMap = { '1024x1024': '1:1', '1024x1536': '2:3', '1536x1024': '3:2' };
-      const base = { prompt, model, n: 1 };
-      const attempts = [
-        { ...base, aspect_ratio: aspectMap[sizeValue] || 'auto' },
-        { ...base, aspect_ratio: 'auto' },
-        { ...base },
-      ];
-      let last = null;
-      for (let i = 0; i < attempts.length; i++) {
-        const res = await nomaskAttempt(key, attempts[i]);
-        if (res.ok) {
-          const first = res.data && Array.isArray(res.data.data) ? res.data.data[0] : null;
-          if (!first) {
-            throw new Error('The NoMask API returned no image data.');
-          }
-          if (first.url) return { src: first.url, sizeLabel: sizeValue };
-          if (first.b64_json) return { src: 'data:image/png;base64,' + first.b64_json, sizeLabel: sizeValue };
-          throw new Error('The NoMask API response contained no image URL or image data.');
-        }
-        last = res;
-        const aspectRejected = res.param === 'aspect_ratio' || /aspect ratio/i.test(res.detail);
-        if (!aspectRejected) break;
-      }
-      if (last && last.status === 402) {
-        throw new Error(last.detail + ' Tip: add NoMask credits, or switch the image provider to NVIDIA (free tier) above the prompt box.');
-      }
-      throw new Error(last ? last.detail : 'Image request failed.');
-    }
-
-    async function requestNvidiaImage(key, prompt, sizeValue, model) {
-      // NVIDIA hosted FLUX endpoints: model id in the URL path, image returned
-      // inline as { artifacts: [{ base64, finishReason, seed }] }.
-      const parts = sizeValue.split('x');
-      const width = parseInt(parts[0], 10) || 1024;
-      const height = parseInt(parts[1], 10) || 1024;
-      const isDev = model.indexOf('flux.1-dev') !== -1;
-      const payload = {
-        prompt,
-        mode: 'base',
-        cfg_scale: isDev ? 3.5 : 0,
-        width,
-        height,
-        seed: 0,
-        steps: isDev ? 50 : 4,
-      };
-      const response = await fetch(NVIDIA_IMAGE_BASE + model, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': `Bearer ${key}`,
-        },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) {
-        const { detail } = await readApiError(response);
-        throw new Error(detail);
-      }
-      const data = await response.json();
-      const sizeLabel = width + '×' + height;
-      const artifact = data && Array.isArray(data.artifacts) ? data.artifacts[0] : null;
-      if (artifact && artifact.base64) {
-        return { src: 'data:image/jpeg;base64,' + artifact.base64, sizeLabel };
-      }
-      const alt = data && Array.isArray(data.data) ? data.data[0] : null;
-      if (alt && alt.url) return { src: alt.url, sizeLabel };
-      if (alt && alt.b64_json) return { src: 'data:image/png;base64,' + alt.b64_json, sizeLabel };
-      throw new Error('The NVIDIA API response contained no image data.');
-    }
-
-    async function generateImage() {
-      if (isGeneratingImage) return;
-      hideImageError();
-
-      const isNvidia = settings.imageProvider === 'nvidia';
-      const providerName = isNvidia ? 'NVIDIA' : 'NoMask';
-      const key = ((isNvidia ? settings.nvidiaApiKey : settings.nomaskApiKey) || '').trim();
-      if (!key) {
-        updateImageKeyNotice();
-        showImageError(`No ${providerName} API key is saved yet. Open Settings and paste your ${providerName} API key to generate images.`);
-        return;
-      }
-
-      const prompt = imgPromptEl.value.trim();
-      if (!prompt) {
-        showImageError('Please write an image prompt first.');
-        imgPromptEl.focus();
-        return;
-      }
-
-      const requestedSize = imgSizeEl.value;
-      const model = isNvidia
-        ? imgNvidiaModelEl.value
-        : (imgModelEl.value.trim() || DEFAULT_NOMASK_IMAGE_MODEL);
-
-      setImageGeneratingState(true);
-      const placeholder = { loading: true, prompt, size: requestedSize, model, api: providerName };
-      imageGallery.unshift(placeholder);
-      renderImageGallery();
-
-      try {
-        // Retry transient network failures twice (with a short wait) before
-        // giving up; API/HTTP errors are final and surface immediately.
-        let result = null;
-        let lastErr = null;
-        for (let attemptNum = 0; attemptNum < 3; attemptNum++) {
-          try {
-            result = isNvidia
-              ? await requestNvidiaImage(key, prompt, requestedSize, model)
-              : await requestNomaskImage(key, prompt, requestedSize, model);
-            lastErr = null;
-            break;
-          } catch (reqErr) {
-            lastErr = reqErr;
-            const isNetErr = reqErr instanceof TypeError && /fetch|network/i.test(reqErr.message);
-            if (!isNetErr || attemptNum === 2) break;
-            showToast('Connection failed — retrying… (' + (attemptNum + 1) + '/2)');
-            await waitMs(1000 * (attemptNum + 1));
-          }
-        }
-        if (lastErr) throw lastErr;
-
-        const idx = imageGallery.indexOf(placeholder);
-        const item = {
-          loading: false,
-          src: result.src,
-          prompt,
-          size: result.sizeLabel,
-          model,
-          api: providerName,
-          timestamp: new Date().toISOString(),
-        };
-        if (idx >= 0) imageGallery[idx] = item;
-        renderImageGallery();
-        showToast('Image generated');
-      } catch (err) {
-        const idx = imageGallery.indexOf(placeholder);
-        if (idx >= 0) imageGallery.splice(idx, 1);
-        renderImageGallery();
-        if (err instanceof TypeError && /fetch|network/i.test(err.message)) {
-          showImageError(`Could not reach the ${providerName} API — a network problem, or the service is temporarily down. The app already retried automatically. Check your internet connection, try again in a moment, or switch the image provider above the prompt box.`);
-        } else {
-          showImageError(err.message || 'Unknown error occurred.');
-        }
-      } finally {
-        setImageGeneratingState(false);
-      }
-    }
-
-    function renderImageGallery() {
-      const hasItems = imageGallery.length > 0;
-      imgEmptyEl.classList.toggle('hidden', hasItems);
-      imgGalleryEl.innerHTML = imageGallery.map((item, i) => {
-        if (item.loading) {
-          return `
-            <div class="rounded-2xl bg-obsidian-surface border border-[#d97757]/40 p-6 flex flex-col items-center justify-center text-center min-h-[220px]">
-              <div class="w-9 h-9 rounded-full border-2 border-obsidian-border border-t-[#d97757] animate-spin mb-3"></div>
-              <div class="text-sm text-slate-300 font-medium">Generating image…</div>
-              <div class="text-xs text-slate-500 mt-1 px-2">${escapeHtml(item.prompt)}</div>
-              <span class="mt-3 px-2 py-0.5 rounded-full bg-white/5 border border-obsidian-border text-slate-300 text-[10px] font-mono">${escapeHtml(item.api || 'NoMask')} API</span>
-            </div>
-          `;
-        }
-        const timeStr = formatTime(item.timestamp);
-        return `
-          <div class="rounded-2xl overflow-hidden bg-obsidian-surface border border-obsidian-border shadow-sm">
-            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.prompt)}" class="w-full h-auto block bg-obsidian-bg" />
-            <div class="p-3">
-              <div class="flex items-center flex-wrap gap-2 mb-1.5">
-                <span class="px-2 py-0.5 rounded-full bg-white/5 border border-obsidian-border text-slate-300 text-[10px] font-mono">Made with ${escapeHtml(item.api || 'NoMask')} API</span>
-                <span class="text-[11px] text-slate-500">${escapeHtml(item.size)} · ${escapeHtml(item.model)} · ${timeStr}</span>
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.prompt)}</p>
-              <button onclick="downloadGeneratedImage(${i})" class="mt-2.5 px-3.5 py-2 rounded-xl bg-obsidian-elevated hover:bg-[#383838] border border-obsidian-border hover:border-[#d97757]/40 text-slate-200 text-xs font-medium transition">Download</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function downloadGeneratedImage(index) {
-      const item = imageGallery[index];
-      if (!item || item.loading) return;
-      const filename = `ai-studio-image-${index + 1}.png`;
-      try {
-        const res = await fetch(item.src);
-        const blob = await res.blob();
-        const objectUrl = URL.createObjectURL(blob);
-        triggerImageDownload(objectUrl, filename);
-        setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
-      } catch (_) {
-        // Fallback: hand the raw URL/data to the browser.
-        triggerImageDownload(item.src, filename);
-      }
-    }
-
-    function triggerImageDownload(href, filename) {
-      const a = document.createElement('a');
-      a.href = href;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    /* -------------------------------------------------------------------------
-       Video Studio (NVIDIA Cosmos & Magic Hour)
-       Video is NVIDIA + Magic Hour only: NoMask has no video endpoint, and the
-       Bansos key is chat/text only (no video model, no video endpoint).
-       ------------------------------------------------------------------------- */
-    function setupVideoEvents() {
-      vidPromptEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          generateVideo();
-        }
-      });
-    }
-
-    function handleVideoProviderChange() {
-      settings.videoProvider = vidProviderEl.value === 'magichour' ? 'magichour' : 'nvidia';
-      persistSettings();
-      applyVideoProviderUI();
-    }
-
-    function applyVideoProviderUI() {
-      const isMagichour = settings.videoProvider === 'magichour';
-      vidProviderEl.value = isMagichour ? 'magichour' : 'nvidia';
-      document.getElementById('vid-nvidia-model-group').classList.toggle('hidden', isMagichour);
-      renderVidProviderCards();
-      renderVidModelCards();
-      renderVidResolutionCards();
-      renderVidDurationCards();
-      updateVideoKeyNotice();
-    }
-
-    function updateVideoKeyNotice() {
-      const isMagichour = settings.videoProvider === 'magichour';
-      const activeKey = isMagichour ? settings.magichourApiKey : settings.nvidiaApiKey;
-      const hasKey = !!(activeKey && activeKey.trim());
-      vidKeyNeededEl.classList.toggle('hidden', hasKey);
-      if (!hasKey) {
-        vidKeyNeededTitleEl.textContent = isMagichour ? 'Magic Hour API key needed' : 'NVIDIA API key needed';
-        vidKeyNeededTextEl.textContent = isMagichour
-          ? 'Video generation with Magic Hour uses your own Magic Hour API key, and each job spends your Magic Hour credits. Add the key once in Settings — it stays only in your browser, masked, and is never shared.'
-          : 'Video generation with NVIDIA Cosmos uses your own NVIDIA API key (nvapi-...) — the same key as the Image tab. Get a free key at build.nvidia.com, then add it once in Settings — it stays only in your browser, masked, and is never shared.';
-      }
-    }
-
-    function showVideoError(message) {
-      vidErrorTextEl.textContent = message;
-      vidErrorEl.classList.remove('hidden');
-    }
-
-    function hideVideoError() {
-      vidErrorEl.classList.add('hidden');
-      vidErrorTextEl.textContent = '';
-    }
-
-    function setVideoGeneratingState(active) {
-      isGeneratingVideo = active;
-      vidGenerateBtnEl.disabled = active;
-      vidGenerateBtnEl.textContent = active ? 'Generating…' : 'Generate Video';
-    }
-
-    function handleVideoImageSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (file.size > 8 * 1024 * 1024) {
-        showVideoError('That image is larger than 8 MB. Please pick a smaller image as the start frame.');
-        event.target.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        vidImageDataUrl = String(reader.result || '');
-        vidImagePreviewEl.src = vidImageDataUrl;
-        vidImagePreviewWrapEl.classList.remove('hidden');
-        vidImagePreviewWrapEl.classList.add('flex');
-        hideVideoError();
-      };
-      reader.onerror = () => showVideoError('Could not read that image file. Please try another one.');
-      reader.readAsDataURL(file);
-    }
-
-    function clearVideoImage() {
-      vidImageDataUrl = '';
-      vidImageInputEl.value = '';
-      vidImagePreviewEl.src = '';
-      vidImagePreviewWrapEl.classList.add('hidden');
-      vidImagePreviewWrapEl.classList.remove('flex');
-    }
-
-    function setVideoPlaceholderStatus(placeholder, statusText) {
-      placeholder.status = statusText;
-      renderVideoGallery();
-    }
-
-    async function requestNvidiaVideo(key, prompt, model, imageDataUrl, placeholder) {
-      // NVIDIA hosted Cosmos endpoints: model id in the URL path, video returned
-      // inline as { artifacts: [{ base64 }] } (mp4). With a start image attached
-      // the same endpoint runs image-to-video.
-      const payload = { prompt, seed: 0 };
-      if (imageDataUrl) {
-        const comma = imageDataUrl.indexOf(',');
-        payload.image = comma >= 0 ? imageDataUrl.slice(comma + 1) : imageDataUrl;
-      }
-      setVideoPlaceholderStatus(placeholder, 'Waiting for NVIDIA Cosmos… rendering can take several minutes. Keep this tab open.');
-      const response = await fetch(NVIDIA_VIDEO_BASE + model, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': `Bearer ${key}`,
-        },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) {
-        const { detail } = await readApiError(response);
-        throw new Error(detail);
-      }
-      const data = await response.json();
-      const artifact = data && Array.isArray(data.artifacts) ? data.artifacts[0] : null;
-      if (artifact && artifact.base64) {
-        return { src: 'data:video/mp4;base64,' + artifact.base64 };
-      }
-      const alt = data && Array.isArray(data.data) ? data.data[0] : null;
-      if (alt && alt.url) return { src: alt.url };
-      if (alt && alt.b64_json) return { src: 'data:video/mp4;base64,' + alt.b64_json };
-      if (data && typeof data.url === 'string' && data.url) return { src: data.url };
-      throw new Error('The NVIDIA API response contained no video data.');
-    }
-
-    async function requestMagichourVideo(key, prompt, width, height, seconds, placeholder) {
-      // Magic Hour is async: create the job, then poll the video project until
-      // it completes (usually a few minutes), then use its download URL.
-      setVideoPlaceholderStatus(placeholder, 'Sending the job to Magic Hour…');
-      const createRes = await fetch(MAGICHOUR_CREATE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${key}`,
-        },
-        body: JSON.stringify({
-          name: 'AI Studio video',
-          end_seconds: seconds,
-          width,
-          height,
-          style: { prompt },
-        }),
-      });
-      if (!createRes.ok) {
-        const { detail } = await readApiError(createRes);
-        throw new Error(detail);
-      }
-      const created = await createRes.json();
-      const projectId = created && (created.id || created.video_project_id);
-      if (!projectId) {
-        throw new Error('Magic Hour accepted the request but returned no project ID.');
-      }
-
-      const deadline = Date.now() + 12 * 60 * 1000;
-      let lastStatus = '';
-      while (Date.now() < deadline) {
-        await waitMs(5000);
-        const pollRes = await fetch(MAGICHOUR_PROJECT_ENDPOINT + encodeURIComponent(projectId), {
-          headers: { 'Authorization': `Bearer ${key}` },
-        });
-        if (!pollRes.ok) {
-          const { detail } = await readApiError(pollRes);
-          throw new Error(detail);
-        }
-        const project = await pollRes.json();
-        const status = String((project && project.status) || '').toLowerCase();
-        if (status && status !== lastStatus) {
-          lastStatus = status;
-          setVideoPlaceholderStatus(placeholder, 'Magic Hour is rendering… status: ' + status + '. This usually takes a few minutes — keep this tab open.');
-        }
-        if (status === 'complete' || status === 'completed') {
-          const downloads = project && Array.isArray(project.downloads) ? project.downloads : [];
-          const url = downloads.length && downloads[0] && downloads[0].url;
-          if (url) return { src: url };
-          throw new Error('Magic Hour finished the video but returned no download URL.');
-        }
-        if (status === 'error' || status === 'failed' || status === 'canceled' || status === 'cancelled') {
-          const msg = project && project.error && (project.error.message || project.error);
-          throw new Error('Magic Hour could not render this video' + (msg ? ': ' + msg : '.'));
-        }
-      }
-      throw new Error('Magic Hour is still rendering after 12 minutes. The job may finish on their side — check your Magic Hour dashboard, or try a shorter duration.');
-    }
-
-    async function generateVideo() {
-      if (isGeneratingVideo) return;
-      hideVideoError();
-
-      const isMagichour = settings.videoProvider === 'magichour';
-      const providerName = isMagichour ? 'Magic Hour' : 'NVIDIA';
-      const key = ((isMagichour ? settings.magichourApiKey : settings.nvidiaApiKey) || '').trim();
-      if (!key) {
-        updateVideoKeyNotice();
-        showVideoError(`No ${providerName} API key is saved yet. Open Settings and paste your ${providerName} API key to generate videos.`);
-        return;
-      }
-
-      const prompt = vidPromptEl.value.trim();
-      if (!prompt) {
-        showVideoError('Please write a video prompt first.');
-        vidPromptEl.focus();
-        return;
-      }
-
-      const resParts = vidResolutionEl.value.split('x');
-      const width = parseInt(resParts[0], 10) || 960;
-      const height = parseInt(resParts[1], 10) || 540;
-      const seconds = parseInt(vidDurationEl.value, 10) || 5;
-      const model = isMagichour ? 'text-to-video' : vidNvidiaModelEl.value;
-      const imageDataUrl = vidImageDataUrl || '';
-
-      if (isMagichour && imageDataUrl) {
-        showToast('Magic Hour uses the prompt only — the start image is ignored');
-      }
-
-      setVideoGeneratingState(true);
-      const placeholder = {
-        loading: true,
-        prompt,
-        status: 'Starting… video generation takes a few minutes.',
-        model,
-        api: providerName,
-        meta: width + '×' + height + ' · ~' + seconds + 's' + (imageDataUrl && !isMagichour ? ' · image-to-video' : ''),
-      };
-      videoGallery.unshift(placeholder);
-      renderVideoGallery();
-
-      try {
-        const result = isMagichour
-          ? await requestMagichourVideo(key, prompt, width, height, seconds, placeholder)
-          : await requestNvidiaVideo(key, prompt, model, imageDataUrl, placeholder);
-        const idx = videoGallery.indexOf(placeholder);
-        const item = {
-          loading: false,
-          src: result.src,
-          prompt,
-          model,
-          api: providerName,
-          meta: placeholder.meta,
-          timestamp: new Date().toISOString(),
-        };
-        if (idx >= 0) videoGallery[idx] = item;
-        renderVideoGallery();
-        showToast('Video ready');
-      } catch (err) {
-        const idx = videoGallery.indexOf(placeholder);
-        if (idx >= 0) videoGallery.splice(idx, 1);
-        renderVideoGallery();
-        if (err instanceof TypeError && /fetch|network/i.test(err.message)) {
-          showVideoError(`Could not reach the ${providerName} API — a network problem, or the service is temporarily down. Check your internet connection and try again in a moment, or switch the video provider above the prompt box.`);
-        } else {
-          showVideoError(err.message || 'Unknown error occurred.');
-        }
-      } finally {
-        setVideoGeneratingState(false);
-      }
-    }
-
-    function renderVideoGallery() {
-      const hasItems = videoGallery.length > 0;
-      vidEmptyEl.classList.toggle('hidden', hasItems);
-      vidGalleryEl.innerHTML = videoGallery.map((item, i) => {
-        if (item.loading) {
-          return `
-            <div class="rounded-2xl bg-obsidian-surface border border-[#d97757]/40 p-6 flex flex-col items-center justify-center text-center min-h-[220px]">
-              <div class="w-9 h-9 rounded-full border-2 border-obsidian-border border-t-[#d97757] animate-spin mb-3"></div>
-              <div class="text-sm text-slate-300 font-medium">Generating video…</div>
-              <div class="text-xs text-slate-500 mt-1 px-2">${escapeHtml(item.status || 'This takes a few minutes.')}</div>
-              <div class="text-xs text-slate-500 mt-1 px-2">${escapeHtml(item.prompt)}</div>
-              <span class="mt-3 px-2 py-0.5 rounded-full bg-white/5 border border-obsidian-border text-slate-300 text-[10px] font-mono">${escapeHtml(item.api || 'NVIDIA')} API</span>
-            </div>
-          `;
-        }
-        const timeStr = formatTime(item.timestamp);
-        return `
-          <div class="rounded-2xl overflow-hidden bg-obsidian-surface border border-obsidian-border shadow-sm">
-            <video src="${escapeHtml(item.src)}" controls preload="metadata" playsinline class="w-full h-auto block bg-black max-h-[420px]"></video>
-            <div class="p-3">
-              <div class="flex items-center flex-wrap gap-2 mb-1.5">
-                <span class="px-2 py-0.5 rounded-full bg-white/5 border border-obsidian-border text-slate-300 text-[10px] font-mono">Made with ${escapeHtml(item.api || 'NVIDIA')} API</span>
-                <span class="text-[11px] text-slate-500">${escapeHtml(item.meta || '')} · ${escapeHtml(item.model)} · ${timeStr}</span>
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.prompt)}</p>
-              <button onclick="downloadGeneratedVideo(${i})" class="mt-2.5 px-3.5 py-2 rounded-xl bg-obsidian-elevated hover:bg-[#383838] border border-obsidian-border hover:border-[#d97757]/40 text-slate-200 text-xs font-medium transition">Download</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function downloadGeneratedVideo(index) {
-      const item = videoGallery[index];
-      if (!item || item.loading) return;
-      const filename = `ai-studio-video-${index + 1}.mp4`;
-      try {
-        const res = await fetch(item.src);
-        const blob = await res.blob();
-        const objectUrl = URL.createObjectURL(blob);
-        triggerImageDownload(objectUrl, filename);
-        setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
-      } catch (_) {
-        // Fallback: hand the raw URL/data to the browser.
-        triggerImageDownload(item.src, filename);
-      }
-    }
   </script>
 </body>
 </html>
